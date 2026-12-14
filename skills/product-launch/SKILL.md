@@ -9,7 +9,7 @@ Goal: **an agent team that runs on its own and ships something outsiders use, wi
 
 Parallel AI sessions produce a lot, and the bottlenecks move elsewhere: no numeric finish line, building before anyone has shown interest, long sessions that re-read huge contexts on every turn (almost all of the cost), and triage and approvals falling back on the owner. This skill fixes that with roles, a cadence, a context pipeline, and rules. **The default is to act**; the owner is asked only for the list in §6.
 
-**Who reads this skill**: only the Day 0 conversation, the PM, and the PMO. Worker sessions (research, spec, design, builder, checker, growth, assets) never load it. They read a short role brief that Day 0 compiles into the project ([references/pipeline.md](references/pipeline.md)). If you are a worker, stop reading and follow your brief.
+**Who reads this skill**: only the Day 0 / Day 0' conversation and the PM at a gate. Every other session, including the routine PM and PMO runs, boots from a short role brief that Day 0 compiles into the project ([references/pipeline.md](references/pipeline.md)). If you are a worker, stop reading and follow your brief.
 
 Rules here are marked: *(tested)* measured in a past launch, follow it; *(from failure)* the failure was observed but the fix is not proven, follow it and report if it does not fit; *(hypothesis)* not yet tried, adapt it and record what you did instead. **Any unmarked number, here or in the references, is a hypothesis.**
 
@@ -37,8 +37,8 @@ In scope: until the first numeric goal is reached (M0–M3), including organic r
 
 | Role | Model | Runs as | Reads at start |
 |---|---|---|---|
-| **PM**: goal, milestones, gates, backlog, team shape, distribution | Top | Fresh session per weekly review, gate, or owner reply | This skill, PLAN, STATE, PMO digest, owner desk |
-| **PMO**: batches reports, counts cost and owner load, starts cards, merges routine PRs, keeps STATE | Standard | Fresh scheduled session, twice a day | This skill (core only), STATE, new reports, PR labels |
+| **PM**: goal, milestones, gates, backlog, team shape, distribution | Top | Fresh session per weekly review, gate, or owner reply | Its brief, PLAN, STATE, PMO digest, owner desk; this skill only at gates |
+| **PMO**: batches reports, counts cost and owner load, starts cards, merges routine PRs, keeps STATE | Standard | Fresh scheduled session, twice a day | Its brief, STATE, new reports and PRs |
 | **Research** (tech / market) | Standard | One session per question | Brief + task card |
 | **Spec** (contracts) | Top | One session per contract section (M0–M1) | Brief + task card + named spec sections |
 | **Design** (mockups, wording) | Standard | One session per screen | Brief + task card |
@@ -72,9 +72,10 @@ In scope: until the first numeric goal is reached (M0–M3), including organic r
 Details: [references/pipeline.md](references/pipeline.md).
 
 - **Day 0 compiles once**: the skill's rules become project files: `CLAUDE.md` (≤50 lines), one brief per role in `.claude/agents/<role>.md` (≤60 lines), `docs/PLAN.md`, `docs/STATE.md`, `docs/rejected.md`, and the first two weeks of task cards as issues.
+- **Every routine session boots from a brief** (`--agent <role>`), which is far smaller than a default session: in one dry run, sessions started from a brief began at about 7k tokens, default sessions at about 28k before reading anything. *(observed once)*
 - **Workers boot from three things**: `CLAUDE.md`, their brief, and a task card naming the exact files and sections to read. Never the skill, never STATE, never all of `docs/`.
-- **Reports flow up through files**: worker → `docs/reports/<role>.md` → PMO run → `docs/reports/pmo-digest.md` → PM run → owner desk issue.
-- **Startup reading** (files read before the first action): worker ≤15k tokens, PMO ≤30k, PM ≤40k. Over that, compress first. *(hypothesis; the failure, 115k–160k in one project's sessions, was observed)*
+- **Reports flow up through files**: worker → PR body ` → `docs/reports/pmo-digest.md` → PM run → owner desk issue.
+- **Startup reading** (files read before the first action): worker ≤15k tokens, PMO ≤20k, PM ≤40k. Over that, compress first. *(hypothesis; the failure, 115k–160k in one project's sessions, was observed)*
 
 ## 5. Cadence
 

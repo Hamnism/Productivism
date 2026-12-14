@@ -17,7 +17,7 @@ The PMO measures these at each checkpoint and writes them to STATE. Targets are 
 |---|---|---|
 | Cost per merged PR | Below the baseline in PLAN | Find the session with the largest context and shrink it |
 | Cost per new outside user (M2–M3) | Falling week over week | Stop the weakest experiment |
-| Startup size per session | Worker ≤15k, PMO ≤30k, PM ≤40k | Tighten the task card or compress STATE |
+| Startup size per session | Worker ≤15k, PMO ≤20k, PM ≤40k | Tighten the task card or compress STATE |
 | Sessions that loaded the skill without being PM/PMO/Day 0 | 0 | Fix the boot prompt or start options |
 | Sessions that handled more than one card | 0 | Fix how the PMO starts cards |
 | Cards stopped at half the context window | Few | Write smaller cards |

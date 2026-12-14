@@ -53,13 +53,13 @@ Product-code folders follow the conventions of your language and framework. The 
 | `docs/PLAN.md` | PM | ≤100 lines | Rewrite (keep the approval date) | PM, PMO | PR (owner approves) |
 | `docs/STATE.md` | PMO only | ≤150 lines | Rewrite every time | PM, PMO | Direct to main |
 | `docs/rejected.md` | PM (owner's "no"), Growth (stopped experiments) | One line per item | Append only; never edit or delete; a reversal is a new line | Anyone before proposing or asking | Direct to main |
-| `docs/reports/<role>.md` | That role only | ≤7 lines per entry | Append; PMO moves read entries to history and empties it | PMO | Direct to main |
+| `docs/reports/<role>.md` | That role only (research, growth, PM; roles with PRs report in the PR body) | ≤7 lines per entry | Append; PMO moves read entries to history and empties it | PMO | Direct to main |
 | `docs/reports/pmo-digest.md` | PMO | ≤30 lines | Overwrite each run | PM | Direct to main |
 | `.claude/agents/<role>.md` | Day 0, then PM at gates | ≤60 lines | Rewrite | That role only | PR |
 | `docs/history/` | PMO | No limit | Append only | No (only when needed) | Direct to main |
 | `docs/research/` | Research | One page | One question per file | No (PM passes the link) | Direct to main |
 | `docs/experiments/` | Growth (or the experiment's owner) | One page | Written before starting; result appended on the judge date | Growth | Direct to main |
-| `docs/decisions/` | PM | One page | One decision per file; never delete old ones, mark them superseded | No (summary in STATE) | PR |
+| `docs/decisions/` | PM | One page | One decision per file; never delete old ones, mark them superseded | No (summary in STATE) | Direct to main when it records an owner answer; PR otherwise |
 | `docs/strategy/` | Growth | One page each | Rewrite | Growth | PR (owner confirms) |
 | `spec/`, `design/` | Spec, Design | — | — | Builder, Checker (relevant parts only) | PR |
 | Product code, tests | Builder, Checker | — | — | — | PR |
@@ -77,7 +77,7 @@ Product-code folders follow the conventions of your language and framework. The 
 
 ## 5. Keeping startup reading small
 
-- Workers read `CLAUDE.md` + their brief + what the task card names. Never STATE. Budgets: worker ≤15k tokens, PMO ≤30k, PM ≤40k ([pipeline.md](pipeline.md) §1).
+- Workers read `CLAUDE.md` + their brief + what the task card names. Never STATE. Budgets: worker ≤15k tokens, PMO ≤20k, PM ≤40k ([pipeline.md](pipeline.md) §1).
 - **Joining an existing project (Day 0'):** startup reading can be far over the limit (one project's sessions started at 115k–160k tokens). Compressing it is the first task: cut CLAUDE.md to 50 lines, rewrite the handoff, operations, and decision documents into STATE (≤150 lines), put every past "no" into `docs/rejected.md`, and move the originals to `history/`. Decisions stay where they are, but STATE carries one line per decision that still applies.
 - `docs/rejected.md` keeps one line per item, with the reason and a short quote of the owner's words. Agents check it before proposing or asking anything. Because it is append-only, a rewrite of STATE can never lose it.
 - When STATE exceeds 150 lines, the PMO moves old sections to `history/`. Never mix history into "current state."

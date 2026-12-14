@@ -12,7 +12,10 @@ Split off a new role only if at least one of these is true. Every extra persona 
 
 - Do not load the product-launch skill. At startup, read only `CLAUDE.md`, this brief, and what your task card names. Never read `docs/STATE.md`, whole folders "for context," or `docs/history/` unless the task card says so.
 - One task card per session. When it is done (or you reach half your context window), write your report and end.
-- Write reports to `docs/reports/<role>.md` (role IDs: [files.md](files.md) §1). Don't message other sessions except in emergencies; some messaging tools stop on a confirmation prompt.
+- Report in your PR body under "## Report"; roles without a PR write to `docs/reports/<role>.md` (role IDs: [files.md](files.md) §1). Don't message other sessions except in emergencies; some messaging tools stop on a confirmation prompt.
+- Work only in the worktree you were started in.
+- **One simple command per shell call**: no `&&`, `;`, pipes, `cd`, or variable assignments; use paths from the repository root. Allow lists match simple commands, and compound ones get refused. *(from failure: 16 refusals in one dry run)*
+- Never put a question to the owner in a branch or PR file; it goes in your report as "Decision needed" (Design: on the owner desk, which lives outside branches).
 - Act by default. Items on the owner's list ([asking.md](asking.md) §2) go in your report as "Decision needed"; check `docs/rejected.md` first and don't raise what is already there.
 - If blocked on the owner, finish what you can without it, write "blocked on owner: 〈item〉" in your report, and end. Never wait idle.
 - Put the verdict first, with severity. Write "unverified" for anything you did not check.

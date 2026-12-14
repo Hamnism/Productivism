@@ -20,7 +20,7 @@ No session lives past its task ([pipeline.md](pipeline.md) §3, §6).
 Role briefs live in `.claude/agents/<role>.md` ([pipeline.md](pipeline.md) §2), so one file serves both ways:
 
 - **As a subagent**: the brief is the subagent's definition.
-- **As a local session**: `claude --agent make --disable-slash-commands` starts a session whose agent is the brief and where no skills load.
+- **As a local session**: `git worktree add ../wt-12 -b make/12-login main`, then in that folder `claude --agent make --disable-slash-commands` starts a session whose agent is the brief and where no skills load. Start PM and PMO runs the same way (`--agent pm`, `--agent pmo`); only Day 0 and gate runs load the skill.
 - **As a cloud session**: start it with the boot prompt from [pipeline.md](pipeline.md) §3; the prompt and the brief both say not to load the skill.
 
 A permission rule that denies the skill for workers (e.g. a `Skill(...)` deny rule) may also be available in your version; verify before relying on it.
@@ -54,7 +54,12 @@ Start child sessions in a permission mode such as `acceptEdits`, and allow the t
       "Write",
       "Bash(git:*)",
       "Bash(gh pr:*)",
-      "Bash(npm run:*)"
+      "Bash(npm run:*)",
+      "Bash(ls:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(wc:*)",
+      "Bash(mkdir:*)"
     ],
     "deny": [
       "Bash(git push --force:*)",
@@ -66,7 +71,7 @@ Start child sessions in a permission mode such as `acceptEdits`, and allow the t
 }
 ```
 
-Trim or extend to match your tools. Categories: [asking.md](asking.md) §1. Never allow secrets, production deploys, or anything that moves money. The PMO also needs `gh pr merge` for routine PRs. This example has not been tested as-is; verify it in your environment.
+Allow lists match simple commands; a command joined with `&&`, `;`, or a pipe is refused unless every part is allowed, so the briefs tell agents to run one simple command per call. Some environments also refuse writes to `.claude/settings.json` from an agent: Day 0 proposes the file and the owner puts it in place. Trim or extend to match your tools. Categories: [asking.md](asking.md) §1. Never allow secrets, production deploys, or anything that moves money. The PMO also needs `gh pr merge` for routine PRs. This example has not been tested as-is; verify it in your environment.
 
 ## Owner-merge paths with code owners
 
@@ -107,7 +112,8 @@ A launch run this way is estimated at about $10 a day (API-equivalent) in M0, $1
 
 Headless runs report the plan's usage. With `claude -p --output-format stream-json --verbose`, the stream includes a `rate_limit_event` whose `rate_limit_info` carries each window's `utilization` (0–1) and `resetsAt`. *(observed in one environment, a 7-day window; field names may change, so check once on Day 0)*
 
-- Wrap every scheduled run (PMO, Growth, PM, workers) so that the last `rate_limit_event` is appended to `docs/reports/usage.md` (time, window, utilization, reset). This is a script's job, not the model's.
+- Wrap every scheduled run (PMO, Growth, PM, workers) so that the last `rate_limit_event` is appended to `docs/reports/usage.md` (time, window, utilization, reset), with the run's `total_cost_usd` from its result. This is a script's job, not the model's.
+- **The percentage is plan-wide**: it includes everything else the owner does on the plan, so it cannot show this project's share. Use it for the limit guard below (it is what stops work), and track the project's own spend as the sum of its runs' `total_cost_usd`. *(from a dry run)*
 - Where the environment does not expose it, the PMO writes "usage: unknown" and the PM asks the owner once a week for the `/usage` figure on the owner desk.
 
 ### Acting on it *(hypothesis)*

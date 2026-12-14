@@ -109,7 +109,7 @@ Waiting-on-owner items live on the owner desk issue, and the "no" list lives in 
 
 Role briefs, the worker boot prompt, and the task-card format: [pipeline.md](pipeline.md) §2–§4.
 
-**Child → `docs/reports/<role>.md` (append at each checkpoint)**
+**Worker report: in the PR body under `## Report` (roles without a PR: append to `docs/reports/<role>.md`)**
 ```
 ## YYYY-MM-DD HH:MM
 Verdict: 〈OK / fix first / unverified〉

@@ -10,7 +10,7 @@ Assumes Git and a host with pull requests (e.g. GitHub). Examples use GitHub and
   2. Add a CI check that fails when a direct push to main (a commit not tied to a PR) touches anything other than record files. When it fails, the PMO reverts it and has it resubmitted as a PR.
 - **Merge method**: squash. One PR becomes one commit on main, which is easy to revert.
 - **Owner-merge paths**: list them in `CLAUDE.md` and in a `CODEOWNERS` file with the owner as code owner, and turn on "require review from code owners." PRs touching these paths then need the owner; every other PR can be merged by the PMO. Typical paths:
-  - Rules and plans: `spec/`, `design/`, `CLAUDE.md`, `docs/PLAN.md`, `docs/decisions/`, `docs/strategy/voice.md`.
+  - Rules and plans: `spec/`, `design/`, `CLAUDE.md`, `docs/PLAN.md`, `docs/decisions/`, `docs/strategy/voice.md`. Exception: a commit that only records an answer the owner already gave on the desk goes straight to main ([asking.md](asking.md) §6).
   - **The team's own guard rails**: `.claude/` (permissions and role briefs), `.github/` (CODEOWNERS and CI checks), `scripts/metrics/` (how results are counted). Otherwise an agent could widen its own permissions and have it merged as routine.
   - Payment and auth code, deploy and infrastructure config, migrations that drop or rewrite data.
 - **Dependencies are routine**, with a CI check on licenses: a new dependency whose license is not on the project's allowed list, or that costs money, fails CI and the PMO labels the PR `owner-merge`. Free, allowed-license dependencies are merged by the PMO like any other PR.
@@ -32,6 +32,7 @@ Assumes Git and a host with pull requests (e.g. GitHub). Examples use GitHub and
 
 ## 2. Branches
 
+- One worktree per card: `git worktree add ../wt-<issue> -b <role>/<issue>-<topic> main`. Remove it after the merge.
 - Name: `<role>/<issue>-<topic>` (e.g. `make/12-login-screen`, `check/15-payment-flow`, `research/18-auth-providers`). Omit the number if there is no issue.
 - Lowercase letters, digits, hyphens; 40 characters max.
 - **Branch from the latest main.** Never reuse old branches.

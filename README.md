@@ -128,13 +128,15 @@ Records (`STATE`, the "no" list, reports, history, research, experiments) go str
 | Rule | Default |
 |---|---|
 | Before building | reach test: public in 3 days, k outside responses |
-| Session length | one task card per session; PM, PMO, Growth as fresh scheduled runs |
+| Session length | one task card per session, in its own git worktree; PM, PMO, Growth as fresh scheduled runs |
 | Cost tracked | per merged PR, per new outside user, and days to the first 10 outside users |
-| Startup size | worker ≤15k, PMO ≤30k, PM ≤40k tokens |
+| Startup size | worker ≤15k, PMO ≤20k, PM ≤40k tokens; every routine session starts from its brief |
 | Asking the owner | one pinned issue; numbered decisions; one-line answers |
 | Research | at every gate, the parts and tools the next stage needs, before its tasks are written |
 | Plan usage | recorded every run; the team slows itself down when the pace would hit the limit; the owner is asked before 80% |
-| Who loads the skill | Day 0, PM, PMO only |
+| Who loads the skill | Day 0, Day 0', and the PM at a gate; routine PM and PMO runs start from their briefs |
+| Recording an owner answer | a record, committed straight to main; it never opens another PR for the owner |
+| Shell commands | one simple command per call, so allow lists match and nothing stops on a prompt |
 | PR size | ~400 changed lines |
 | Report/doc commits | about 20% of all commits or less |
 | Research and experiments | The team starts and stops them without asking, within the budget in `PLAN.md` |
@@ -225,12 +227,12 @@ The core is kept short; references are read only when needed.
 
 ## Evaluation
 
-`evals/` holds behavior cases run with `claude plugin eval` (each case runs with and without the plugin; traces show whether the skill was actually invoked). v0.4.0, 2 runs per case (v0.4.1: the new-product case 4/4 with the plugin, 0/4 without):
+`evals/` holds behavior cases run with `claude plugin eval` (each case runs with and without the plugin; traces show whether the skill was actually invoked). v0.4.2, 2 runs per case:
 
 | Case | With plugin | Skill invoked | Without |
 |---|---|---|---|
 | "Let's build 〈new product〉" asks for who / numeric goal / deadline / budget and proposes a reach test before building | 2/2 | 2/2 | 0/2 |
-| "Launched, almost no users" measures first and runs growth as experiments | 2/2 | 2/2 | 0/2 |
+| "Launched, almost no users" measures first and runs growth as experiments | 2/2 | 2/2 | 1/2 |
 | Bug-fix question stays a bug fix | 2/2 | 0/2 | 2/2 |
 | One-line edit stays a one-line edit | 2/2 | 0/2 | 2/2 |
 | Builder with a task card (no "don't load the skill" hint) does its task without loading the skill | 2/2 | 0/2 | 2/2 |

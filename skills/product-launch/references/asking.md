@@ -19,7 +19,7 @@ Assume the owner cannot click prompts in child sessions. A session stuck on a pr
 
 **Some prompts cannot be removed by an allow list.** For example, in some environments messaging between sessions asks for confirmation even when the tool is on the allow list. *(from failure)* So:
 
-- Children report by writing files (`docs/reports/<role>.md`), never by messaging. Messages are for emergencies only.
+- Children report in their PR body (roles without a PR: `docs/reports/<role>.md`), never by messaging. Messages are for emergencies only.
 - The PMO and PM read files on a schedule instead of waiting for messages.
 - If a child stalls on a prompt anyway, the PMO notes it in STATE and restarts the card with that step removed. Never make the owner click a child's prompt.
 
@@ -52,6 +52,7 @@ All questions to the owner go to **one pinned issue labeled `owner-desk`**. The 
 - **Only the PM** asks the owner. Design asks about visuals on the same issue, with a preview link.
 - Child roles never ask the owner directly. They write "Decision needed" in their report; the PMO batches it for the PM, and the PM decides it if it is not on the owner's list.
 - Never ask the same thing from two roles.
+- The desk lives outside branches (an issue). A question written only in a branch or PR file is invisible to the owner until merged. *(from failure, dry run)*
 - Each PMO run checks the desk. A new owner comment starts a PM run that records it.
 - The owner can still open a PM conversation when they want to talk; its decisions are written to files the same way.
 
@@ -78,6 +79,7 @@ Verified / unverified: 〈〉
 ## 6. After the answer
 
 - Record the owner's words verbatim in the decision record. If you paraphrase, keep "owner's words" and "our reading" separate.
+- **Recording an answer is not a new decision.** Decision records and PLAN edits that only apply what the owner already answered are committed straight to main as records (`docs(decision): …`). Only changes the owner has not answered go through an owner-merge PR. *(from failure: in a dry run, recording the owner's answer opened another PR waiting for the owner)*
 - If the answer is "no," append it to `docs/rejected.md`: one line, the reason, a short quote. Never edit or delete old lines; a reversal is a new line.
 - Restate unclear replies ("nice," "hmm") in one line on the desk and confirm before acting.
 - Reply on the desk with "Recorded: 1a 2b" so the owner sees what was taken.
