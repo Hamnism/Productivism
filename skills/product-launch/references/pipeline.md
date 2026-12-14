@@ -45,7 +45,7 @@ At each gate the PM recompiles the briefs for the next stage's team and removes 
 
 ## 3. Starting a worker
 
-Every worker session handles **one task card and then ends**, **in its own git worktree** on its own branch, so parallel sessions never switch branches under each other *(from failure: two parallel cards in one checkout in a dry run)*. The PMO (or PM) creates the worktree and starts the session with `--agent <role>` and the same boot prompt. The worker reads these and nothing else at startup:
+Every worker session handles **one task card and then ends**, **in its own git worktree** on its own branch, so parallel sessions never switch branches under each other *(from failure: two parallel cards in one checkout in a dry run)*. The PMO (or PM) creates the worktree (inside the repository, under `.wt/`; a fix round merges main in first, [git.md](git.md)) and starts the session with `--agent <role>` and the same boot prompt. The worker reads these and nothing else at startup:
 
 ```
 You are the <role> for <product>. Do not load the product-launch skill.

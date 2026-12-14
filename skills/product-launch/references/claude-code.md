@@ -20,7 +20,7 @@ No session lives past its task ([pipeline.md](pipeline.md) §3, §6).
 Role briefs live in `.claude/agents/<role>.md` ([pipeline.md](pipeline.md) §2), so one file serves both ways:
 
 - **As a subagent**: the brief is the subagent's definition.
-- **As a local session**: `git worktree add ../wt-12 -b make/12-login main`, then in that folder `claude --agent make --disable-slash-commands` starts a session whose agent is the brief and where no skills load. Start PM and PMO runs the same way (`--agent pm`, `--agent pmo`); only Day 0 and gate runs load the skill.
+- **As a local session**: `git worktree add .wt/12 -b make/12-login main`, then in `.wt/12` `claude --agent make --disable-slash-commands` starts a session whose agent is the brief and where no skills load. Start PM and PMO runs the same way (`--agent pm`, `--agent pmo`); only Day 0 and gate runs load the skill.
 - **As a cloud session**: start it with the boot prompt from [pipeline.md](pipeline.md) §3; the prompt and the brief both say not to load the skill.
 
 A permission rule that denies the skill for workers (e.g. a `Skill(...)` deny rule) may also be available in your version; verify before relying on it.

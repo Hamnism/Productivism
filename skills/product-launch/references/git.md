@@ -32,7 +32,8 @@ Assumes Git and a host with pull requests (e.g. GitHub). Examples use GitHub and
 
 ## 2. Branches
 
-- One worktree per card: `git worktree add ../wt-<issue> -b <role>/<issue>-<topic> main`. Remove it after the merge.
+- One worktree per card, **inside** the repository so the session may touch it: `git worktree add .wt/<issue> -b <role>/<issue>-<topic> main`, with `.wt/` in `.gitignore`. A folder outside the repository is refused by Claude Code's working-directory check *(from failure, dry run)*. Remove it after the merge.
+- A fix round on an older branch first merges main into it (`git -C .wt/<issue> merge main`), so the session starts with the current briefs; a branch from before a brief change carries the old brief *(from failure: a Spec fix round ran with a stale brief without Bash)*.
 - Name: `<role>/<issue>-<topic>` (e.g. `make/12-login-screen`, `check/15-payment-flow`, `research/18-auth-providers`). Omit the number if there is no issue.
 - Lowercase letters, digits, hyphens; 40 characters max.
 - **Branch from the latest main.** Never reuse old branches.
