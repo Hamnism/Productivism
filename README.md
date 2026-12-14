@@ -167,6 +167,7 @@ Then start a conversation with "let's build 〈idea〉". The agent asks four que
 
 ```
 .claude-plugin/             Plugin and marketplace manifests
+evals/                      Behavior eval cases
 skills/product-launch/
   SKILL.md                 Core (loaded every time the skill is used)
   references/
@@ -182,6 +183,19 @@ skills/product-launch/
 ```
 
 The core is kept short; references are read only when needed.
+
+## Evaluation
+
+`evals/` holds behavior cases run with `claude plugin eval` (each case runs with and without the plugin). v0.2.0, 2 runs per case:
+
+| Case | With plugin | Without |
+|---|---|---|
+| "Let's build 〈new product〉" asks for who / numeric goal / deadline / budget and plans distribution | 2/2 | 0/2 |
+| "Launched, almost no users" measures first and runs growth as experiments | 2/2 | 1/2 |
+| Bug-fix question stays a bug fix (no team, no plan) | 2/2 | 2/2 |
+| One-line edit stays a one-line edit | 2/2 | 2/2 |
+
+Small sample; rerun with `claude plugin eval . --runs 5` before relying on it.
 
 ## Where this came from
 
