@@ -50,12 +50,16 @@ flowchart TD
 ### Stages and gates
 
 ```mermaid
-flowchart LR
-    D0(["Day 0<br/>'let's build this'"]) --> M0
-    M0["M0 Setup<br/>goal in one line<br/>metrics verified<br/>distribution hypothesis"] --> G1{{"Gate<br/>owner decides"}}
-    G1 -->|continue| M1["M1 Build<br/>owner can use<br/>the first screen"] --> G2{{"Gate<br/>owner decides"}}
-    G2 -->|continue| M2["M2 Reach<br/>N outside users"] --> G3{{"Gate<br/>owner decides"}}
-    G3 -->|continue| M3["M3 Grow<br/>goal number reached"] --> Ops(["Hand off<br/>to operations"])
+flowchart TD
+    D0(["Day 0 · 'let's build this'"]) --> M0
+    M0["M0 Setup<br/>goal in one line · metrics verified<br/>distribution hypothesis"] --> G1{{"Gate · owner decides"}}
+    G1 -->|continue| M1["M1 Build<br/>owner can use the first screen"]
+    M1 --> G2{{"Gate · owner decides"}}
+    G2 -->|continue| M2["M2 Reach<br/>N outside users"]
+    M2 --> G3{{"Gate · owner decides"}}
+    G3 -->|continue| M3["M3 Grow<br/>goal number reached"]
+    M3 --> Ops(["Hand off to operations"])
+    G1 & G2 & G3 -.->|shrink or stop| X(["Rescope or end"])
 ```
 
 | Stage | Team |
@@ -90,13 +94,14 @@ Every message makes the receiver re-read its whole context, so reports live in f
 ### Pull requests
 
 ```mermaid
-flowchart LR
-    A["make/12-login-screen<br/>draft PR"] -->|"own tests pass"| B["needs-check"]
-    B -->|"PMO batches ~3 PRs"| C{"Checker"}
-    C -->|"Fix first"| D["needs-fix"] --> B
-    C -->|"OK"| E["checked<br/>(push nothing more)"]
-    E -->|"PMO verifies order"| F["needs-owner"]
-    F -->|"owner merges, in batch"| G[("main<br/>squash")]
+flowchart TD
+    A["make/12-login-screen<br/>draft PR"] -->|own tests pass| B["needs-check"]
+    B -->|PMO batches ~3 PRs| C{"Checker"}
+    C -->|Fix first| D["needs-fix"]
+    D -->|Builder fixes| B
+    C -->|OK| E["checked<br/>push nothing more"]
+    E -->|PMO verifies merge order| F["needs-owner"]
+    F -->|owner merges, in batch| G[("main · squash")]
 ```
 
 Records (`STATE`, reports, history, research) go straight to main so they never cost the owner a merge. Everything else goes through a PR.
