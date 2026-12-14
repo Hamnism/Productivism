@@ -1,6 +1,6 @@
 # Productivism
 
-**A Claude Code skill for running an autonomous team of AI agent sessions that takes a product to real users — with fewer tokens and far fewer interruptions for the owner.**
+**A Claude Code skill for running an autonomous, token-lean team of AI agent sessions that takes a product to real users — with far fewer interruptions for the owner.**
 
 Running several AI sessions in parallel makes output grow fast. The bottlenecks show up elsewhere:
 
@@ -13,6 +13,8 @@ Running several AI sessions in parallel makes output grow fast. The bottlenecks 
 
 It works from day zero of a new idea, and it can **join a product that is already built but has too few users**.
 
+The skill itself is read only by the lead (the Day 0 conversation, PM, PMO). Worker sessions boot from a 60-line role brief that Day 0 compiles into the project, so they never pay for the skill.
+
 ## How it works
 
 ### The team
@@ -20,10 +22,10 @@ It works from day zero of a new idea, and it can **join a product that is alread
 ```mermaid
 flowchart TD
     Owner(["👤 Owner<br/>gates · money · irreversible actions<br/>secrets · visual sign-off · high-risk merges"])
-    PM["PM · Top model<br/>goal, milestones, gate calls, team shape"]
-    PMO["PMO · Standard model<br/>batches reports, tracks cost and context,<br/>rotates sessions, merges routine PRs"]
+    PM["PM · Top model<br/>fresh session weekly, at gates,<br/>or when the owner wants to talk"]
+    PMO["PMO · Standard model<br/>fresh scheduled run, twice a day<br/>STATE · rotations · routine merges"]
     Owner <-->|"weekly page + up to 3 decisions"| PM
-    PM <-->|"30-line summary, twice a day"| PMO
+    PMO -->|"pmo-digest.md (≤30 lines)"| PM
     Owner <-.->|"visuals only"| Design
 
     subgraph Disposable["Disposable · one task per session"]
@@ -31,7 +33,7 @@ flowchart TD
         Checker["Checker · Top<br/>paper review + verification"]
         Assets["Assets"]
     end
-    subgraph Resident["Resident · rotate every 3 days or 300k tokens"]
+    subgraph Resident["Resident · rotate at 300k tokens or 3 days"]
         Builder["Builder × 1–2 · Standard"]
         Growth["Growth · Standard<br/>experiments (from M2)"]
     end
@@ -40,14 +42,30 @@ flowchart TD
         Design["Design · Standard"]
     end
 
-    PMO -->|"starts, rotates, batches"| Resident
-    PMO -->|"starts per task"| Disposable
+    PMO -->|"boot prompt + task card"| Resident
+    PMO -->|"boot prompt + task card"| Disposable
     PM -->|"starts"| Decide
 ```
 
 - **Top** = the most capable model; **Standard** = one tier below. Judgment and catching mistakes get Top; producing volume gets Standard.
-- At most 4–5 resident sessions at once. Everything else is started for one task and closed.
+- Only Builders and Growth stay resident. PM and PMO run as fresh sessions so their context never piles up; everything else is started for one task and closed.
 - Only the PM (and Design, for visuals) talks to the owner.
+
+### Context pipeline
+
+```mermaid
+flowchart TD
+    Skill[["product-launch skill<br/>read by Day 0, PM, PMO only"]]
+    Skill -->|"Day 0 compiles once"| Files["CLAUDE.md (≤50 lines)<br/>.claude/agents/&lt;role&gt;.md (≤60 lines each)<br/>PLAN · STATE"]
+    Files -->|"CLAUDE.md + own brief +<br/>STATE section + task card"| W["Worker session<br/>starts at ≤15k tokens"]
+    W -->|"append ≤7 lines"| R["docs/reports/&lt;role&gt;.md"]
+    R -->|"new entries only"| PMO["PMO run (fresh, twice a day)<br/>starts at ≤30k tokens"]
+    PMO -->|"overwrite ≤30 lines"| D["docs/reports/pmo-digest.md"]
+    D --> PM["PM run (fresh, weekly / gate)<br/>starts at ≤40k tokens"]
+    PM --> O(["👤 Owner"])
+```
+
+Every session pays for its context on every turn, so each one loads only what its job needs, and knowledge moves between sessions through small files instead of long conversations. Continuity lives in files: if it isn't written down, the next run doesn't know it.
 
 ### Stages and gates
 
@@ -116,9 +134,11 @@ Records (`STATE`, reports, history, research, experiments) go straight to main. 
 
 | Rule | Default |
 |---|---|
-| Rotate a session | 300k tokens per turn, or 3 days |
+| Rotate a resident session | 300k tokens per turn, or 3 days |
+| Cost tracked | per merged PR and per new outside user, against a baseline |
 | Rotate a Builder | every 3–4 PRs |
-| Startup reading | ≤30k tokens (`CLAUDE.md` ≤50 lines, `STATE.md` ≤200 lines) |
+| Startup size | worker ≤15k, PMO ≤30k, PM ≤40k tokens |
+| Who loads the skill | Day 0, PM, PMO only |
 | PR size | ~400 changed lines |
 | Report/doc commits | ≤20% of all commits |
 | Research and experiments | The team starts and stops them without asking, within the budget in `PLAN.md` |
@@ -171,7 +191,9 @@ evals/                      Behavior eval cases
 skills/product-launch/
   SKILL.md                 Core (loaded every time the skill is used)
   references/
-    roles.md               Each role: ownership, temperament, prompt
+    start.md               Day 0 and Day 0' (joining mid-flight)
+    pipeline.md            Who reads what; role briefs; boot prompt; fresh PM/PMO runs
+    roles.md               Source for the role briefs
     templates.md           PLAN, CLAUDE.md, STATE, report formats
     files.md               Repository layout, owners, sizes, naming
     git.md                 Branches, commits, PRs, labels, merge flow
@@ -186,14 +208,15 @@ The core is kept short; references are read only when needed.
 
 ## Evaluation
 
-`evals/` holds behavior cases run with `claude plugin eval` (each case runs with and without the plugin). v0.2.0, 2 runs per case:
+`evals/` holds behavior cases run with `claude plugin eval` (each case runs with and without the plugin; traces show whether the skill was actually invoked). v0.3.0, 2 runs per case:
 
-| Case | With plugin | Without |
-|---|---|---|
-| "Let's build 〈new product〉" asks for who / numeric goal / deadline / budget and plans distribution | 2/2 | 0/2 |
-| "Launched, almost no users" measures first and runs growth as experiments | 2/2 | 1/2 |
-| Bug-fix question stays a bug fix (no team, no plan) | 2/2 | 2/2 |
-| One-line edit stays a one-line edit | 2/2 | 2/2 |
+| Case | With plugin | Skill invoked | Without |
+|---|---|---|---|
+| "Let's build 〈new product〉" asks for who / numeric goal / deadline / budget and plans distribution | 2/2 | 2/2 | 0/2 |
+| "Launched, almost no users" measures first and runs growth as experiments | 2/2 | 2/2 | 0/2 |
+| Bug-fix question stays a bug fix | 2/2 | 0/2 | 2/2 |
+| One-line edit stays a one-line edit | 2/2 | 0/2 | 2/2 |
+| Builder with a task card does its task without loading the skill | 2/2 | 0/2 | 2/2 |
 
 Small sample; rerun with `claude plugin eval . --runs 5` before relying on it.
 

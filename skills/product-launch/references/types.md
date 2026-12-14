@@ -20,6 +20,6 @@ Pages, articles, and social posts that attract outside people.
 - **Strengthen M0 metrics.** Exclude bots, exclude the team's visits, and cross-check against an external source, all on Day 0–1. Deciding on inflated numbers wastes days.
 - **Write voice rules before the first post.** Starting without a post format leads to policy reversals and the same corrections repeating.
 - **Keep M1 short and get to M2 (reach) early.** While outside traffic is zero, prioritize backlinks, mentions, search-engine registration and update pings, and automated listing requests over new pages. Run them as experiments ([growth.md](growth.md)).
-- **Already built and nobody comes?** Join through Day 0' (SKILL.md §4); it usually places you at M2.
+- **Already built and nobody comes?** Join through Day 0' ([start.md](start.md) §2); it usually places you at M2.
 - **Don't drift from the target channel.** If the goal is a search engine, don't report success with an app-store ranking.
 - Keep a table of channel owners (site, articles, social, store, data collection). Don't give articles, social, and data collection to one role.

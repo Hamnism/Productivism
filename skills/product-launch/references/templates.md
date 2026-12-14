@@ -35,7 +35,7 @@ The first 10 users come from 〈where〉 via 〈how〉. Measured by: 〈number�
 If M〈〉 slips by a week, decide continue / shrink / stop. 〈Numbers that mean stop〉
 
 ## Budget
-Total up to $〈〉. Daily cap per role: PM 〈〉, PMO 〈〉, Builder 〈〉, Growth 〈〉. Research: up to 〈〉 per task, at most 〈〉 at once. Growth experiments: up to $〈〉 each, at most 3 at once. Within these limits the team starts and stops work without asking.
+Total up to $〈〉. Cost baseline: 〈previous setup's cost per merged PR or per day, or "none (new project)"〉. Daily cap per role: PM 〈〉, PMO 〈〉, Builder 〈〉, Growth 〈〉. Research: up to 〈〉 per task, at most 〈〉 at once. Growth experiments: up to $〈〉 each, at most 3 at once. Within these limits the team starts and stops work without asking.
 
 ## Not building
 〈Outside prototype scope. Only the owner expands scope.〉
@@ -92,6 +92,8 @@ Answers 〈n〉 · approvals 〈n〉 · merges 〈n〉 · prompts clicked 〈n�
 
 ## 5. Report formats
 
+Role briefs and the worker boot prompt: [pipeline.md](pipeline.md) §2–§3.
+
 **Child → `docs/reports/<role>.md` (append at each checkpoint)**
 ```
 ## YYYY-MM-DD HH:MM
@@ -102,13 +104,15 @@ Next: 〈1 line〉
 Decision needed: 〈none / what〉
 ```
 
-**PMO → PM (twice a day, ≤30 lines)**
+**PMO → `docs/reports/pmo-digest.md` (overwritten each run, ≤30 lines)**
 ```
 KPI: 〈table〉
 Progress: 〈remaining〉 to M〈〉 exit
 Blocked: 〈〉
 Cost: 〈today per role; roles over cap〉
 Rotations: 〈done / due〉
+Startup sizes over budget: 〈session, tokens〉
+Cost this week: 〈$〉 · per merged PR 〈$〉 · per new outside user 〈$〉
 For the PM to decide: 〈〉
 ```
 
@@ -120,7 +124,7 @@ Experiments: 〈started / adopted / stopped〉
 Decided by the team this week: 〈rotations, team changes, merges (n), research〉
 Owner load: 〈n〉 actions (last week 〈n〉)
 Team changes: 〈〉
-Cost: $〈〉 this week / budget $〈〉
+Cost: $〈〉 this week / budget $〈〉 · per merged PR $〈〉 (baseline $〈〉) · per new outside user $〈〉
 Decisions needed (up to 3, with recommendation):
 1. 〈〉 Recommended: 〈〉
 Owner-merge PRs, in order: #〈〉 → #〈〉

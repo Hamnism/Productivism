@@ -1,7 +1,7 @@
 {
   "name": "productivism",
-  "description": "An autonomous team of AI agent sessions that takes a product to real users while rarely asking the owner: PM/PMO roles, numeric gates, joining projects mid-flight, growth experiments, Git/PR flow, and session rotation to keep token cost down.",
-  "version": "0.2.0",
+  "description": "An autonomous, token-lean team of AI agent sessions that takes a product to real users while rarely asking the owner: PM/PMO as fresh runs, compiled role briefs so workers never load the skill, numeric gates, joining mid-flight, growth experiments, and Git/PR flow.",
+  "version": "0.3.0",
   "author": { "name": "Hamnism" },
   "homepage": "https://github.com/Hamnism/Productivism",
   "repository": "https://github.com/Hamnism/Productivism",

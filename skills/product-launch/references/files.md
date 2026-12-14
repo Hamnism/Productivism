@@ -24,6 +24,7 @@ docs/
   PLAN.md                         Launch plan
   STATE.md                        Current state
   reports/<role>.md               Reports per role (e.g. reports/make.md)
+  reports/pmo-digest.md           PMO's summary for the PM (overwritten each run)
   history/YYYY-MM-DD.md           History (one file per day)
   research/YYYY-MM-DD-<topic>.md  Research answers (one question per file)
   research/radar.md               Tech decisions (adopt / trial / watch / hold)
@@ -37,7 +38,7 @@ src/ or apps/                     Product code (Builders; follow your stack's co
 tests/ or e2e/                    Checker's tests and probes
 scripts/metrics/                  Metrics scripts
 .claude/settings.json             Tool permissions
-.claude/agents/<role>.md          Definitions for roles run as subagents
+.claude/agents/<role>.md          Role briefs (≤60 lines), compiled at Day 0; used as session briefs and subagent definitions
 ```
 
 Product-code folders follow the conventions of your language and framework. The shape of `docs/` follows this skill.
@@ -50,6 +51,8 @@ Product-code folders follow the conventions of your language and framework. The 
 | `docs/PLAN.md` | PM | ≤100 lines | Rewrite (keep the approval date) | PM, PMO | PR (owner approves) |
 | `docs/STATE.md` | PMO only | ≤200 lines, ≤60 per role section | Rewrite every time | Everyone (own section) | Direct to main |
 | `docs/reports/<role>.md` | That role only | ≤7 lines per entry | Append; PMO moves read entries to history and empties it | PMO | Direct to main |
+| `docs/reports/pmo-digest.md` | PMO | ≤30 lines | Overwrite each run | PM | Direct to main |
+| `.claude/agents/<role>.md` | Day 0, then PM at gates | ≤60 lines | Rewrite | That role only | PR |
 | `docs/history/` | PMO | No limit | Append only | No (only when needed) | Direct to main |
 | `docs/research/` | Research | One page | One question per file | No (PM passes the link) | Direct to main |
 | `docs/experiments/` | Growth (or the experiment's owner) | One page | Written before starting; result appended on the judge date | Growth | Direct to main |
@@ -71,7 +74,7 @@ Product-code folders follow the conventions of your language and framework. The 
 
 ## 5. Keeping startup reading small
 
-- Everyone reads `CLAUDE.md` + their section of `STATE.md` + their role definition at startup. 30k tokens total at most.
+- Workers read `CLAUDE.md` + their brief + their section of `STATE.md` + what the task card names. Budgets: worker ≤15k tokens, PMO ≤30k, PM ≤40k ([pipeline.md](pipeline.md) §1).
 - **Joining an existing project (Day 0'):** startup reading is usually far over the limit (115k–160k tokens observed). Compressing it is the first task: rewrite the handoff, operations, and decision documents into STATE (≤200 lines) with a "Rejected / not doing" list, and move the originals to `history/`. Decisions stay where they are, but STATE carries one line per decision that still applies.
 - STATE always has a **"Rejected / not doing"** section: one line per item, with the reason and a short quote of the owner's words. Agents check it before proposing or asking anything.
 - When STATE exceeds 200 lines, the PMO moves old sections to `history/`. Never mix history into "current state."

@@ -13,13 +13,17 @@ The PMO measures these at each checkpoint and writes them to STATE. Targets are 
 
 | Measure | Target | If off |
 |---|---|---|
+| Cost per merged PR | Below the baseline in PLAN | Find the session with the largest context and shrink it |
+| Cost per new outside user (M2–M3) | Falling week over week | Stop the weakest experiment |
+| Startup size per session | Worker ≤15k, PMO ≤30k, PM ≤40k | Tighten the task card or compress STATE |
+| Sessions that loaded the skill without being PM/PMO/Day 0 | 0 | Fix the boot prompt or start options |
 | Per-turn context | Under 300k tokens | Rotate |
 | Session age | Under 3 days | Rotate |
 | Daily cost per resident session | The cap in PLAN | Cut scope or context |
 | Checker first-pass rate | — | If it drops, do more paper review |
 | Share of paper reviews that found issues | — | Don't skip reviews while it is high |
 | Pixel diff vs. mockup (copy tasks) | Under 1% | Fix first |
-| Startup reading | ≤30k tokens; STATE ≤200 lines | Move old sections to history |
+| STATE size | ≤200 lines | Move old sections to history |
 | PM turns per owner message | 5 or fewer | Relay less |
 | Share of report/doc commits | 20% or less | Stop reporting for reporting's sake |
 | Owner actions (answers, approvals, merges, prompts clicked) | Falling week over week | If it rises two weeks in a row, batch more or move items to the team |

@@ -12,6 +12,16 @@ Tool names and availability differ by environment (local, cloud, version). Below
 - A subagent's answer lands in the caller's context. Keep answers to one page and have the details written to files.
 - Even as a subagent, the Checker never runs inside the Builder's conversation. It runs in a context separate from the Builder's.
 
+## Starting workers without the skill
+
+Role briefs live in `.claude/agents/<role>.md` ([pipeline.md](pipeline.md) §2), so one file serves both ways:
+
+- **As a subagent**: the brief is the subagent's definition.
+- **As a local session**: `claude --agent make --disable-slash-commands` starts a session whose agent is the brief and where no skills load.
+- **As a cloud session**: start it with the boot prompt from [pipeline.md](pipeline.md) §3; the prompt and the brief both say not to load the skill.
+
+A permission rule that denies the skill for workers (e.g. a `Skill(...)` deny rule) may also be available in your version; verify before relying on it.
+
 ## Choosing the model
 
 - For sessions, choose the model when starting the session.
@@ -77,8 +87,8 @@ Turn on "require review from code owners" for main. PRs touching these paths wai
 
 ## Scheduled work
 
-- Run the PMO's twice-daily batch reading and the PM's weekly review as scheduled jobs.
-- Attach each schedule to the session that owns it. Recreate schedules on rotation and stop the old ones.
+- Run the PMO and the PM's weekly review as scheduled jobs that **start a fresh session each time**, not as wake-ups of a long-lived session. Each run's prompt is the role's prompt from the brief plus "read only entries since the last run."
+- Worker schedules (if any) belong to the worker's session; recreate them on rotation and stop the old ones.
 
 ## Where to put this skill
 
