@@ -1,6 +1,17 @@
 # Growth: experiments and organic reach
 
-Used from M2 (and at Day 0' when the product exists but nobody comes). Growth decides, starts, and stops experiments on its own within the budget in PLAN, and reports in the weekly table. The owner is asked only for things on the owner's list (new external accounts or paid services, money, a new name in public).
+Used from M0 (the reach test), then from M2 (and at Day 0' when the product exists but nobody comes). Growth runs as a fresh session each day. It decides, starts, and stops experiments on its own within the budget in PLAN, and reports in the weekly comment. The owner is asked only for things on the owner's list (new external accounts or paid services, money, a new name in public).
+
+## 0. The reach test (M0)
+
+Before any real building, find out whether outside people respond at all. *(from failure: two launches built first and got almost no outside users; the test itself is a hypothesis)*
+
+1. **The smallest public thing**, live within 3 days of plan approval: one page that says what the product does for whom, with one call to action (sign up, reply, try a hand-run version). One Builder card and one Design card at most.
+2. **Put it where the audience already is**, on the channels named in PLAN. Approving the plan approved these posts. Where a post needs the owner's own account, prepare a posting kit (the text, where, and the steps) and the owner posts everything in one sitting.
+3. **Count outside responses** with the team and bots excluded, cross-checked against an external source. This also proves the metrics work.
+4. **On the gate date**: ≥k responses → M1. Below k → the PM recommends changing the audience or channel and running it once more, or stopping. Never start M1 on hope.
+
+Record the test as an experiment file like any other.
 
 ## 1. The experiment loop
 
@@ -11,12 +22,12 @@ Every growth action is an experiment with a judge date. Nothing runs open-ended.
 3. **Judge date**: fixed in advance, usually 2–4 weeks for search, 1 week for social and communities.
 4. **Decide on the judge date**, using only numbers that match an external source:
    - Adopt: it hit the number. Make it a routine (automate it if possible) and stop tracking it as an experiment.
-   - Stop: it missed. Write one line on why, and add it to "Rejected / not doing" so nobody repeats it without new evidence.
+   - Stop: it missed. Write one line on why, and append it to `docs/rejected.md` so nobody repeats it without new evidence.
    - Extend once: the data is too thin to judge. One extension only; then adopt or stop.
 
 Rules:
 
-- **At most 3 experiments at once.** More than that and nothing can be attributed.
+- **At most 3 experiments at once.** More than that and nothing can be attributed. *(hypothesis: the number; judge dates come from failure)*
 - **One owner per experiment** (usually Growth; a Builder when it needs code).
 - **Write the experiment before starting** in `docs/experiments/E-YYYYMMDD-<topic>.md` (hypothesis, action, judge date, stop rule). Results are appended on the judge date. These files are records: commit them straight to main.
 - **Judge on the target channel.** If the goal is search, an app-store ranking is not a result.

@@ -23,10 +23,16 @@ Stage: M〈〉 · Baseline: 〈metric = value (source), measured YYYY-MM-DD〉
 ## Distribution hypothesis
 The first 10 users come from 〈where〉 via 〈how〉. Measured by: 〈number〉
 
+## Reach test (M0, Day 0 only)
+Public thing: 〈one page with one call to action / waitlist / hand-run trial〉, live by Day 3
+Channels: 〈where it is posted; approving this plan approves these posts〉
+Pass: ≥〈k〉 outside responses (signups, replies, clicks) by 〈date〉; team visits and bots excluded
+Below k: change 〈audience or channel〉 and run once more, or stop
+
 ## Milestones
 | | Exit (number) | Date | Team |
 |---|---|---|---|
-| M0 | Goal, metrics, distribution hypothesis | Day 1 | PM, PMO, 2 research, Design |
+| M0 | Reach test passed; metrics agree with an external source | Day 〈〉 | PM, PMO, research, Design, 1 Builder card, Growth |
 | M1 | Owner can use the first screen; reviewed | Day 〈〉 | + Spec, 〈n〉 Builders, Checker |
 | M2 | 〈N〉 outside users | Day 〈〉 | 1 Builder, Growth |
 | M3 | Goal number | Day 〈〉 | Growth-led, hand to periodic evaluation |
@@ -35,7 +41,7 @@ The first 10 users come from 〈where〉 via 〈how〉. Measured by: 〈number�
 If M〈〉 slips by a week, decide continue / shrink / stop. 〈Numbers that mean stop〉
 
 ## Budget
-Total up to $〈〉. Cost baseline: 〈previous setup's cost per merged PR or per day, or "none (new project)"〉. Daily cap per role: PM 〈〉, PMO 〈〉, Builder 〈〉, Growth 〈〉. Research: up to 〈〉 per task, at most 〈〉 at once. Growth experiments: up to $〈〉 each, at most 3 at once. Within these limits the team starts and stops work without asking.
+Total up to $〈〉. Cost baseline: 〈previous setup's cost per merged PR or per day, or "none (new project)"〉. Daily cap per role: PM 〈〉, PMO 〈〉, Builder 〈〉, Growth 〈〉. Research: up to 〈〉 per task, at most 〈〉 at once. Growth experiments: up to $〈〉 each, at most 3 at once. Owner's time for posting from their own accounts: 〈n〉 minutes a week. Within these limits the team starts and stops work without asking.
 
 ## Not building
 〈Outside prototype scope. Only the owner expands scope.〉
@@ -53,8 +59,9 @@ Total up to $〈〉. Cost baseline: 〈previous setup's cost per merged PR or pe
 ## Owner only
 Merging owner-merge PRs / money, pricing, ads / new external accounts and new kinds of external posts / secrets / visual sign-off / expanding scope / gates
 ## Owner-merge paths
-〈spec/, design/, CLAUDE.md, docs/PLAN.md, docs/decisions/, docs/strategy/voice.md, payments, auth, deploy config, destructive migrations, dependency manifests〉
-Everything else: the PMO merges after the Checker passes it and CI is green.
+〈spec/, design/, CLAUDE.md, docs/PLAN.md, docs/decisions/, docs/strategy/voice.md, .claude/, .github/, scripts/metrics/, payments, auth, deploy config, destructive migrations〉
+Everything else, including free dependencies that pass the license check: the PMO merges after the Checker passes it and CI is green.
+〈If the agents push with the owner's GitHub account: "Owner-merge is a rule, not enforced by GitHub."〉
 ## Flow
 Decide (spec, mockup) → paper review → build → verify → PMO merges (owner merges owner-merge PRs) → test against the real thing
 ## Rules
@@ -72,34 +79,40 @@ Decide (spec, mockup) → paper review → build → verify → PMO merges (owne
 M〈〉 · to exit: 〈remaining〉 · gate date: 〈〉
 ## KPI
 | Metric | Yesterday | 7-day avg | Goal | Verdict |
-## Roster
-| Role | Session | Started | Context | Cost to date | Rotation due |
+Last PMO run: 〈commit SHA〉
 ## Work in progress
-| Task | Role | Status | Next |
-## Waiting on owner
-- 〈owner-merge PRs in order, decisions needed〉
-## Rejected / not doing
-- 〈item〉 — 〈reason〉 — owner: "〈short quote〉" (YYYY-MM-DD)
+| Card (issue) | Role | Session started | Status | PR |
+## Cost
+| Role | Today | This week | Cap |
+## Decisions in force (one line each; details in docs/decisions/)
+- 〈〉
 ## Experiments
 | ID | Hypothesis (channel, metric, target) | Judge date | Status |
 ## Owner load (this week)
-Answers 〈n〉 · approvals 〈n〉 · merges 〈n〉 · prompts clicked 〈n〉
-## Role sections (≤60 lines each)
-### Builder
-### Growth
-…
+Desk comments 〈n〉 · merges 〈n〉 · prompts clicked 〈n〉
+```
+
+Waiting-on-owner items live on the owner desk issue, and the "no" list lives in `docs/rejected.md`, so the PMO's rewrite of STATE cannot lose them.
+
+## 4b. docs/rejected.md (append only)
+
+```markdown
+# Rejected / not doing
+- YYYY-MM-DD 〈item〉 — 〈reason〉 — owner: "〈short quote〉"
+- YYYY-MM-DD 〈experiment E-…〉 stopped — 〈number vs target〉
+- YYYY-MM-DD reversed: 〈item〉 — 〈new evidence〉 — owner: "〈quote〉"
 ```
 
 ## 5. Report formats
 
-Role briefs and the worker boot prompt: [pipeline.md](pipeline.md) §2–§3.
+Role briefs, the worker boot prompt, and the task-card format: [pipeline.md](pipeline.md) §2–§4.
 
 **Child → `docs/reports/<role>.md` (append at each checkpoint)**
 ```
 ## YYYY-MM-DD HH:MM
 Verdict: 〈OK / fix first / unverified〉
 Did: 〈1 line〉  PR: #〈〉  Tests: 〈passed n / total m〉
-Cost: $〈to date〉  Context: 〈k tokens〉
+Cost: 〈$ or n/a〉  Context: 〈k tokens or n/a〉  (never guess)
 Next: 〈1 line〉
 Decision needed: 〈none / what〉
 ```
@@ -110,23 +123,25 @@ KPI: 〈table〉
 Progress: 〈remaining〉 to M〈〉 exit
 Blocked: 〈〉
 Cost: 〈today per role; roles over cap〉
-Rotations: 〈done / due〉
+Cards: 〈started / done / queued〉 · Queue covers 〈n〉 days
+Owner desk: 〈new replies → PM run started / none〉
 Startup sizes over budget: 〈session, tokens〉
 Cost this week: 〈$〉 · per merged PR 〈$〉 · per new outside user 〈$〉
 For the PM to decide: 〈〉
 ```
 
-**PM → owner (weekly, one page)**
+**PM → owner desk issue (weekly, one comment)**
 ```
 | KPI | Last week | 7-day avg | Goal | Verdict |
+Days since start: 〈n〉 · outside users so far: 〈n〉 (first 10 reached on day 〈n〉 / not yet)
 Milestone: M〈〉 on track / 〈n〉 days late (reason, 1 line)
 Experiments: 〈started / adopted / stopped〉
-Decided by the team this week: 〈rotations, team changes, merges (n), research〉
+Decided by the team this week: 〈team changes, merges (n), research, experiments〉
 Owner load: 〈n〉 actions (last week 〈n〉)
 Team changes: 〈〉
 Cost: $〈〉 this week / budget $〈〉 · per merged PR $〈〉 (baseline $〈〉) · per new outside user $〈〉
-Decisions needed (up to 3, with recommendation):
-1. 〈〉 Recommended: 〈〉
+Decisions needed (up to 3, format in asking.md §5; answer like "1a 2b"):
+[1] 〈〉 a) 〈recommended〉 b) 〈〉
 Owner-merge PRs, in order: #〈〉 → #〈〉
 ```
 

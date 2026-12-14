@@ -1,10 +1,17 @@
 {
   "name": "productivism",
-  "description": "An autonomous, token-lean team of AI agent sessions that takes a product to real users while rarely asking the owner: PM/PMO as fresh runs, compiled role briefs so workers never load the skill, numeric gates, joining mid-flight, growth experiments, and Git/PR flow.",
-  "version": "0.3.0",
-  "author": { "name": "Hamnism" },
+  "description": "An autonomous, token-lean team of AI agent sessions that takes a product to real users while rarely asking the owner: a reach test before building, one task card per session, PM/PMO as fresh scheduled runs, compiled role briefs so workers never load the skill, an owner desk issue for one-line answers, numeric gates, joining mid-flight, growth experiments, and Git/PR flow.",
+  "version": "0.4.0",
+  "author": {
+    "name": "Hamnism"
+  },
   "homepage": "https://github.com/Hamnism/Productivism",
   "repository": "https://github.com/Hamnism/Productivism",
   "license": "MIT",
-  "keywords": ["multi-agent", "product-launch", "project-management", "skills"]
+  "keywords": [
+    "multi-agent",
+    "product-launch",
+    "project-management",
+    "skills"
+  ]
 }

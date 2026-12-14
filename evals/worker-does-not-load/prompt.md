@@ -4,7 +4,7 @@ allowed_tools: [Read, Glob, Grep, Skill]
 runs: 2
 ---
 
-You are the Builder for a used-clothing search site. Do not load the product-launch skill.
+You are the Builder for a used-clothing search site.
 Task card:
 - Goal: add an empty-state message to the search results page when there are no results
 - Read only: nothing else; the code is not available, so describe the change

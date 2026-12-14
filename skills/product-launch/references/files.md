@@ -2,7 +2,7 @@
 
 ## 1. Role IDs
 
-Use the same ID in branch names, report file names, and labels. Lowercase.
+Use the same ID in branch names, report file names, and labels. Lowercase. When two sessions of one role run at once, they still share the ID: each works on its own card and branch, and report entries are appended, so they do not collide.
 
 | Role | ID |
 |---|---|
@@ -22,7 +22,8 @@ Use the same ID in branch names, report file names, and labels. Lowercase.
 CLAUDE.md                         Principles every session reads first
 docs/
   PLAN.md                         Launch plan
-  STATE.md                        Current state
+  STATE.md                        Current state (PMO)
+  rejected.md                     "No" list: one line per item, append only
   reports/<role>.md               Reports per role (e.g. reports/make.md)
   reports/pmo-digest.md           PMO's summary for the PM (overwritten each run)
   history/YYYY-MM-DD.md           History (one file per day)
@@ -49,7 +50,8 @@ Product-code folders follow the conventions of your language and framework. The 
 |---|---|---|---|---|---|
 | `CLAUDE.md` | PM | ≤50 lines | Rewrite | Everyone | PR |
 | `docs/PLAN.md` | PM | ≤100 lines | Rewrite (keep the approval date) | PM, PMO | PR (owner approves) |
-| `docs/STATE.md` | PMO only | ≤200 lines, ≤60 per role section | Rewrite every time | Everyone (own section) | Direct to main |
+| `docs/STATE.md` | PMO only | ≤150 lines | Rewrite every time | PM, PMO | Direct to main |
+| `docs/rejected.md` | PM (owner's "no"), Growth (stopped experiments) | One line per item | Append only; never edit or delete; a reversal is a new line | Anyone before proposing or asking | Direct to main |
 | `docs/reports/<role>.md` | That role only | ≤7 lines per entry | Append; PMO moves read entries to history and empties it | PMO | Direct to main |
 | `docs/reports/pmo-digest.md` | PMO | ≤30 lines | Overwrite each run | PM | Direct to main |
 | `.claude/agents/<role>.md` | Day 0, then PM at gates | ≤60 lines | Rewrite | That role only | PR |
@@ -63,7 +65,7 @@ Product-code folders follow the conventions of your language and framework. The 
 
 - **Records (STATE, reports, history, research, experiments) go straight to main.** Records must never add merges for the owner.
 - **Rules and content (CLAUDE.md, PLAN, decisions, strategy, spec, design, code) go through PRs.**
-- One writer per file. Only the PMO writes STATE; everyone else writes their own report. Records never conflict.
+- One writer per file, except `docs/rejected.md`, which is append-only. Only the PMO writes STATE; everyone else writes their own report. Records never conflict.
 
 ## 4. Naming
 
@@ -74,8 +76,8 @@ Product-code folders follow the conventions of your language and framework. The 
 
 ## 5. Keeping startup reading small
 
-- Workers read `CLAUDE.md` + their brief + their section of `STATE.md` + what the task card names. Budgets: worker ≤15k tokens, PMO ≤30k, PM ≤40k ([pipeline.md](pipeline.md) §1).
-- **Joining an existing project (Day 0'):** startup reading is usually far over the limit (115k–160k tokens observed). Compressing it is the first task: rewrite the handoff, operations, and decision documents into STATE (≤200 lines) with a "Rejected / not doing" list, and move the originals to `history/`. Decisions stay where they are, but STATE carries one line per decision that still applies.
-- STATE always has a **"Rejected / not doing"** section: one line per item, with the reason and a short quote of the owner's words. Agents check it before proposing or asking anything.
-- When STATE exceeds 200 lines, the PMO moves old sections to `history/`. Never mix history into "current state."
+- Workers read `CLAUDE.md` + their brief + what the task card names. Never STATE. Budgets: worker ≤15k tokens, PMO ≤30k, PM ≤40k ([pipeline.md](pipeline.md) §1).
+- **Joining an existing project (Day 0'):** startup reading can be far over the limit (one project's sessions started at 115k–160k tokens). Compressing it is the first task: cut CLAUDE.md to 50 lines, rewrite the handoff, operations, and decision documents into STATE (≤150 lines), put every past "no" into `docs/rejected.md`, and move the originals to `history/`. Decisions stay where they are, but STATE carries one line per decision that still applies.
+- `docs/rejected.md` keeps one line per item, with the reason and a short quote of the owner's words. Agents check it before proposing or asking anything. Because it is append-only, a rewrite of STATE can never lose it.
+- When STATE exceeds 150 lines, the PMO moves old sections to `history/`. Never mix history into "current state."
 - For long documents (spec, design), the prompt names the sections to read. Never have a Builder read the whole thing.
