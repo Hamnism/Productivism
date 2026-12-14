@@ -22,7 +22,11 @@ The PMO measures these at each checkpoint and writes them to STATE. Targets are 
 | Startup reading | ≤30k tokens; STATE ≤200 lines | Move old sections to history |
 | PM turns per owner message | 5 or fewer | Relay less |
 | Share of report/doc commits | 20% or less | Stop reporting for reporting's sake |
-| Owner actions (merges, decisions) | Count weekly | Batch requests |
+| Owner actions (answers, approvals, merges, prompts clicked) | Falling week over week | If it rises two weeks in a row, batch more or move items to the team |
+| Prompts that stopped a session | 0 | Remove the step that needs it (usually messaging) |
+| Re-asked questions already in "Rejected / not doing" | 0 | Fix STATE so the list is read |
+| Experiments running | ≤3 | Stop the weakest |
+| Experiments past their judge date | 0 | Judge today |
 
 ## Reading the cost
 

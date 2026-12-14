@@ -5,10 +5,11 @@ Assumes Git and a host with pull requests (e.g. GitHub). Examples use GitHub and
 ## 1. Day 0 setup
 
 - **Protect main**: no pushes without a PR; CI must pass before merging.
-- **Allow direct writes to record files only** (the ones marked "direct to main" in files.md §3: `docs/STATE.md`, `docs/reports/`, `docs/history/`, `docs/research/`). GitHub protection cannot exempt individual paths, so combine two things:
+- **Allow direct writes to record files only** (the ones marked "direct to main" in files.md §3: `docs/STATE.md`, `docs/reports/`, `docs/history/`, `docs/research/`, `docs/experiments/`). GitHub protection cannot exempt individual paths, so combine two things:
   1. Add the account (or GitHub App) the agents use to the bypass list for the PR requirement.
   2. Add a CI check that fails when a direct push to main (a commit not tied to a PR) touches anything other than record files. When it fails, the PMO reverts it and has it resubmitted as a PR.
 - **Merge method**: squash. One PR becomes one commit on main, which is easy to revert.
+- **Owner-merge paths**: list them in `CLAUDE.md` and in a `CODEOWNERS` file with the owner as code owner, and turn on "require review from code owners." PRs touching these paths then need the owner; every other PR can be merged by the PMO. Typical paths: `spec/`, `design/`, `CLAUDE.md`, `docs/PLAN.md`, `docs/decisions/`, `docs/strategy/voice.md`, payment and auth code, deploy and infrastructure config, migrations that drop or rewrite data, and dependency manifests (so cost and license terms get a look).
 - **Labels** (so the PMO can count without reading PR contents):
 
 | Label | Meaning | Set by |
@@ -17,7 +18,7 @@ Assumes Git and a host with pull requests (e.g. GitHub). Examples use GitHub and
 | `needs-check` | Checker's turn | Author |
 | `needs-fix` | Fix first | Checker |
 | `checked` | Passed; push nothing more | Checker |
-| `needs-owner` | Waiting on an owner decision or merge | PMO |
+| `owner-merge` | Touches an owner-merge path; only the owner merges | PMO (or automatically from CODEOWNERS) |
 | `blocked` | Stuck waiting on something | Anyone |
 
 - **Milestones**: map GitHub milestones to M0–M3 and link issues and PRs to them, so the distance to each gate is visible as a count.
@@ -72,9 +73,12 @@ Tests I ran: passed 〈n〉 / total 〈m〉  Command: `〈〉`
 1. The Builder adds `needs-check`.
 2. The PMO batches about 3 PRs and starts a Checker.
 3. The Checker posts pass/fail as a PR comment and switches the label to `checked` or `needs-fix`. The comment starts with "OK" or "Fix first," with severity.
-4. The PMO collects `checked` PRs, verifies merge order (`gh pr view --json mergeable,baseRefName`, prerequisite PRs), and adds `needs-owner`.
-5. The PM asks the owner to merge, in order, as one batch.
-6. After merging, the PMO updates STATE and deletes the branches.
+4. The PMO collects `checked` PRs and verifies merge order (`gh pr view --json mergeable,baseRefName`, prerequisite PRs) and that CI passed.
+5. **Routine PRs: the PMO merges them**, in order, in one batch, and lists them in the weekly table. *(hypothesis)*
+6. **PRs labeled `owner-merge`: the PM asks the owner to merge**, in order, as one batch ([asking.md](asking.md) §7).
+7. After merging, the PMO updates STATE and deletes the branches.
+
+If a routine PR merged by the PMO causes a problem, revert it with a new PR first and investigate second.
 
 ## 6. Avoiding conflicts
 

@@ -29,7 +29,9 @@ model: 〈a Top-tier model〉
 
 ## Never stall on prompts
 
-Start child sessions in a permission mode such as `acceptEdits`, and allow the tools they use in `.claude/settings.json`. Include the tool for messaging between sessions.
+Start child sessions in a permission mode such as `acceptEdits`, and allow the tools they use in `.claude/settings.json`.
+
+**An allow list does not remove every prompt.** In some environments, messaging between sessions asks for confirmation even when the tool is allowed. Don't build the flow on messages: children write reports to files, and the PMO reads them on a schedule. *(from failure)*
 
 ```json
 {
@@ -51,7 +53,21 @@ Start child sessions in a permission mode such as `acceptEdits`, and allow the t
 }
 ```
 
-Trim or extend to match your tools. Categories: [asking.md](asking.md) §1. Never allow secrets, production deploys, or anything that moves money. This example has not been tested as-is; verify it in your environment.
+Trim or extend to match your tools. Categories: [asking.md](asking.md) §1. Never allow secrets, production deploys, or anything that moves money. The PMO also needs `gh pr merge` for routine PRs. This example has not been tested as-is; verify it in your environment.
+
+## Owner-merge paths with code owners
+
+```
+# .github/CODEOWNERS
+/spec/                    @〈owner〉
+/design/                  @〈owner〉
+/CLAUDE.md                @〈owner〉
+/docs/PLAN.md             @〈owner〉
+/docs/decisions/          @〈owner〉
+/docs/strategy/voice.md   @〈owner〉
+```
+
+Turn on "require review from code owners" for main. PRs touching these paths wait for the owner; everything else can be merged by the PMO.
 
 ## Measuring cost and context
 

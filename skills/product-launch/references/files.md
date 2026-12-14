@@ -27,6 +27,7 @@ docs/
   history/YYYY-MM-DD.md           History (one file per day)
   research/YYYY-MM-DD-<topic>.md  Research answers (one question per file)
   research/radar.md               Tech decisions (adopt / trial / watch / hold)
+  experiments/E-YYYYMMDD-<topic>.md Growth experiments (one per file)
   decisions/D-YYYYMMDD-<topic>.md Decisions (one per file)
   strategy/voice.md               Voice rules
   strategy/channels.md            Channel-owner table
@@ -51,12 +52,13 @@ Product-code folders follow the conventions of your language and framework. The 
 | `docs/reports/<role>.md` | That role only | ≤7 lines per entry | Append; PMO moves read entries to history and empties it | PMO | Direct to main |
 | `docs/history/` | PMO | No limit | Append only | No (only when needed) | Direct to main |
 | `docs/research/` | Research | One page | One question per file | No (PM passes the link) | Direct to main |
+| `docs/experiments/` | Growth (or the experiment's owner) | One page | Written before starting; result appended on the judge date | Growth | Direct to main |
 | `docs/decisions/` | PM | One page | One decision per file; never delete old ones, mark them superseded | No (summary in STATE) | PR |
 | `docs/strategy/` | Growth | One page each | Rewrite | Growth | PR (owner confirms) |
 | `spec/`, `design/` | Spec, Design | — | — | Builder, Checker (relevant parts only) | PR |
 | Product code, tests | Builder, Checker | — | — | — | PR |
 
-- **Records (STATE, reports, history, research) go straight to main.** Records must never add merges for the owner.
+- **Records (STATE, reports, history, research, experiments) go straight to main.** Records must never add merges for the owner.
 - **Rules and content (CLAUDE.md, PLAN, decisions, strategy, spec, design, code) go through PRs.**
 - One writer per file. Only the PMO writes STATE; everyone else writes their own report. Records never conflict.
 
@@ -70,5 +72,7 @@ Product-code folders follow the conventions of your language and framework. The 
 ## 5. Keeping startup reading small
 
 - Everyone reads `CLAUDE.md` + their section of `STATE.md` + their role definition at startup. 30k tokens total at most.
+- **Joining an existing project (Day 0'):** startup reading is usually far over the limit (115k–160k tokens observed). Compressing it is the first task: rewrite the handoff, operations, and decision documents into STATE (≤200 lines) with a "Rejected / not doing" list, and move the originals to `history/`. Decisions stay where they are, but STATE carries one line per decision that still applies.
+- STATE always has a **"Rejected / not doing"** section: one line per item, with the reason and a short quote of the owner's words. Agents check it before proposing or asking anything.
 - When STATE exceeds 200 lines, the PMO moves old sections to `history/`. Never mix history into "current state."
 - For long documents (spec, design), the prompt names the sections to read. Never have a Builder read the whole thing.

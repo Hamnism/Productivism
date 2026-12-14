@@ -1,7 +1,7 @@
 {
   "name": "productivism",
-  "description": "Launch products with a team of AI agent sessions: PM/PMO roles, numeric gates, decision cadence, Git/PR flow, and session rotation to keep token cost down.",
-  "version": "0.1.0",
+  "description": "An autonomous team of AI agent sessions that takes a product to real users while rarely asking the owner: PM/PMO roles, numeric gates, joining projects mid-flight, growth experiments, Git/PR flow, and session rotation to keep token cost down.",
+  "version": "0.2.0",
   "author": { "name": "Hamnism" },
   "homepage": "https://github.com/Hamnism/Productivism",
   "repository": "https://github.com/Hamnism/Productivism",

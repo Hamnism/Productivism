@@ -1,15 +1,17 @@
 # Productivism
 
-**A Claude Code skill for launching products with a team of AI agent sessions — with fewer tokens, less owner effort, and real users at the end.**
+**A Claude Code skill for running an autonomous team of AI agent sessions that takes a product to real users — with fewer tokens and far fewer interruptions for the owner.**
 
 Running several AI sessions in parallel makes output grow fast. The bottlenecks show up elsewhere:
 
 - No one defined the finish line, so the agents keep building.
 - No one decided how the product reaches people, so no one comes.
 - Long-running sessions get expensive. Almost all cost is context re-read on every turn, not text written.
-- Triage, catch-up, and "what next?" fall back on the human.
+- Triage, catch-up, "what next?", and approving every step fall back on the human.
 
-`product-launch` fixes this with **roles, a cadence, and rules**: a numeric finish line, a team that changes shape at each gate, a PM/PMO pair that keeps the owner out of the weeds, and short-lived sessions that report in files.
+`product-launch` fixes this with **roles, a cadence, and rules**: a numeric finish line, a team that changes shape at each gate, a PM/PMO pair that keeps the owner out of the weeds, short-lived sessions that report in files, and **a default of acting instead of asking**. The owner is asked only for gates, money, irreversible actions, secrets, visual sign-off, and high-risk merges; everything else is decided by the team and reported weekly.
+
+It works from day zero of a new idea, and it can **join a product that is already built but has too few users**.
 
 ## How it works
 
@@ -17,9 +19,9 @@ Running several AI sessions in parallel makes output grow fast. The bottlenecks 
 
 ```mermaid
 flowchart TD
-    Owner(["👤 Owner<br/>gates · merges · money · publishing · visual sign-off"])
+    Owner(["👤 Owner<br/>gates · money · irreversible actions<br/>secrets · visual sign-off · high-risk merges"])
     PM["PM · Top model<br/>goal, milestones, gate calls, team shape"]
-    PMO["PMO · Standard model<br/>batches reports, tracks cost and context, rotates sessions"]
+    PMO["PMO · Standard model<br/>batches reports, tracks cost and context,<br/>rotates sessions, merges routine PRs"]
     Owner <-->|"weekly page + up to 3 decisions"| PM
     PM <-->|"30-line summary, twice a day"| PMO
     Owner <-.->|"visuals only"| Design
@@ -31,7 +33,7 @@ flowchart TD
     end
     subgraph Resident["Resident · rotate every 3 days or 300k tokens"]
         Builder["Builder × 1–2 · Standard"]
-        Growth["Growth · Standard<br/>(from M2)"]
+        Growth["Growth · Standard<br/>experiments (from M2)"]
     end
     subgraph Decide["Decide · M0–M1"]
         Spec["Spec · Top"]
@@ -52,6 +54,7 @@ flowchart TD
 ```mermaid
 flowchart TD
     D0(["Day 0 · 'let's build this'"]) --> M0
+    DJ(["Day 0' · already built,<br/>too few users"]) -.->|measure, place on the map,<br/>compress docs| M2
     M0["M0 Setup<br/>goal in one line · metrics verified<br/>distribution hypothesis"] --> G1{{"Gate · owner decides"}}
     G1 -->|continue| M1["M1 Build<br/>owner can use the first screen"]
     M1 --> G2{{"Gate · owner decides"}}
@@ -69,7 +72,7 @@ flowchart TD
 | M2 | Builders cut to 1, Growth becomes resident |
 | M3 | Growth leads, then hand off to periodic evaluation |
 
-At every gate the owner chooses **continue, shrink, or stop**, and the next team. No next-stage work starts before its gate. A gate that slips a week must go to the owner.
+At every gate the owner chooses **continue, shrink, or stop**, and the next team. A project already in progress joins through **Day 0'**: measure, place it on the map (usually M2), compress its documents into a 200-line STATE, and reshape the team. M2 and M3 run as growth experiments with judge dates. No next-stage work starts before its gate. A gate that slips a week must go to the owner.
 
 ### Reporting and decisions
 
@@ -89,7 +92,7 @@ sequenceDiagram
     PM->>PM: record owner's words verbatim
 ```
 
-Every message makes the receiver re-read its whole context, so reports live in files and messages are rare. Questions to the owner are batched; the only immediate questions are "blocked, and waiting makes it worse."
+Every message makes the receiver re-read its whole context, and some messaging tools stop on a confirmation prompt, so reports live in files and messages are for emergencies. Questions to the owner are batched, checked against a "Rejected / not doing" list first, and asked immediately only when work is blocked and waiting makes it worse.
 
 ### Pull requests
 
@@ -100,11 +103,14 @@ flowchart TD
     C -->|Fix first| D["needs-fix"]
     D -->|Builder fixes| B
     C -->|OK| E["checked<br/>push nothing more"]
-    E -->|PMO verifies merge order| F["needs-owner"]
-    F -->|owner merges, in batch| G[("main · squash")]
+    E --> R{"Touches an<br/>owner-merge path?"}
+    R -->|no · routine| P["PMO merges, in batch"]
+    R -->|yes| O["owner-merge<br/>owner merges, in batch"]
+    P --> G[("main · squash")]
+    O --> G
 ```
 
-Records (`STATE`, reports, history, research) go straight to main so they never cost the owner a merge. Everything else goes through a PR.
+Records (`STATE`, reports, history, research, experiments) go straight to main. Routine PRs are merged by the PMO once the Checker passes them and CI is green. Only PRs touching owner-merge paths (spec, design, plan, decisions, payments, auth, deploy config, destructive migrations, dependencies) wait for the owner, enforced with code owners.
 
 ## Key rules
 
@@ -115,13 +121,23 @@ Records (`STATE`, reports, history, research) go straight to main so they never 
 | Startup reading | ≤30k tokens (`CLAUDE.md` ≤50 lines, `STATE.md` ≤200 lines) |
 | PR size | ~400 changed lines |
 | Report/doc commits | ≤20% of all commits |
-| Research | PM may start it without asking, within the budget in `PLAN.md` |
+| Research and experiments | The team starts and stops them without asking, within the budget in `PLAN.md` |
+| Growth experiments | at most 3 at once, each with a judge date |
+| Owner load | counted weekly; must not rise two weeks in a row |
 
 ## Scope
 
-From the idea to the first numeric goal (M0–M3), including the distribution plan and getting the first outside users. Not included: operations after launch, paid promotion and campaigns, legal and accounting.
+From the idea, or from wherever the project is now, until the first numeric goal is reached (M0–M3). Already public but below the goal? It's in scope. Organic reach (search, links, mentions, communities, listings, social) is in scope. Not included: operations after the goal is reached, paid ads and campaigns, legal and accounting.
 
 Don't use it for bug fixes or work a single session can finish in a few days — setting up the team costs more than it saves.
+
+## How sure is each rule?
+
+Every rule in the skill is marked, so agents know which ones to follow strictly and which to adapt:
+
+- *(tested)* — applied in a past launch, effect measured.
+- *(from failure)* — the failure it prevents was observed; the fix is not yet proven.
+- *(hypothesis)* — estimated from past numbers, not yet tried.
 
 ## Install
 
@@ -158,7 +174,8 @@ skills/product-launch/
     templates.md           PLAN, CLAUDE.md, STATE, report formats
     files.md               Repository layout, owners, sizes, naming
     git.md                 Branches, commits, PRs, labels, merge flow
-    asking.md              When and how to ask the owner
+    asking.md              When and how to ask the owner (rarely)
+    growth.md              Experiments and organic-reach tactics
     metrics.md             What to measure and target values
     types.md               App vs. media products
     claude-code.md         Setting it up in Claude Code

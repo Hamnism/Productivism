@@ -14,6 +14,9 @@ Approved: YYYY-MM-DD by owner
 〈metric〉 reaches 〈number〉 on 〈channel〉 by 〈deadline〉
 e.g. Top 10 on Google for "〈target query〉", 30 outside visitors/day, within 30 days of start
 
+## Starting point (Day 0' only)
+Stage: M〈〉 · Baseline: 〈metric = value (source), measured YYYY-MM-DD〉
+
 ## For whom
 〈1–2 lines on the first people who should use it〉
 
@@ -32,7 +35,7 @@ The first 10 users come from 〈where〉 via 〈how〉. Measured by: 〈number�
 If M〈〉 slips by a week, decide continue / shrink / stop. 〈Numbers that mean stop〉
 
 ## Budget
-Total up to $〈〉. Daily cap per role: PM 〈〉, PMO 〈〉, Builder 〈〉. Research: up to 〈〉 per task, at most 〈〉 at once (the range the PM may start without asking).
+Total up to $〈〉. Daily cap per role: PM 〈〉, PMO 〈〉, Builder 〈〉, Growth 〈〉. Research: up to 〈〉 per task, at most 〈〉 at once. Growth experiments: up to $〈〉 each, at most 3 at once. Within these limits the team starts and stops work without asking.
 
 ## Not building
 〈Outside prototype scope. Only the owner expands scope.〉
@@ -48,9 +51,12 @@ Total up to $〈〉. Daily cap per role: PM 〈〉, PMO 〈〉, Builder 〈〉. 
 | Role | May write | Channels |
 |---|---|---|
 ## Owner only
-Merges / money, pricing, ads / publishing and new kinds of external posts / secrets / visual sign-off / expanding scope
+Merging owner-merge PRs / money, pricing, ads / new external accounts and new kinds of external posts / secrets / visual sign-off / expanding scope / gates
+## Owner-merge paths
+〈spec/, design/, CLAUDE.md, docs/PLAN.md, docs/decisions/, docs/strategy/voice.md, payments, auth, deploy config, destructive migrations, dependency manifests〉
+Everything else: the PMO merges after the Checker passes it and CI is green.
 ## Flow
-Decide (spec, mockup) → paper review → build → verify → owner merges → test against the real thing
+Decide (spec, mockup) → paper review → build → verify → PMO merges (owner merges owner-merge PRs) → test against the real thing
 ## Rules
 - Never push onto a PR that passed or a branch that was merged
 - The mockup is the spec; list every difference
@@ -71,7 +77,13 @@ M〈〉 · to exit: 〈remaining〉 · gate date: 〈〉
 ## Work in progress
 | Task | Role | Status | Next |
 ## Waiting on owner
-- 〈merge order, decisions needed〉
+- 〈owner-merge PRs in order, decisions needed〉
+## Rejected / not doing
+- 〈item〉 — 〈reason〉 — owner: "〈short quote〉" (YYYY-MM-DD)
+## Experiments
+| ID | Hypothesis (channel, metric, target) | Judge date | Status |
+## Owner load (this week)
+Answers 〈n〉 · approvals 〈n〉 · merges 〈n〉 · prompts clicked 〈n〉
 ## Role sections (≤60 lines each)
 ### Builder
 ### Growth
@@ -104,11 +116,14 @@ For the PM to decide: 〈〉
 ```
 | KPI | Last week | 7-day avg | Goal | Verdict |
 Milestone: M〈〉 on track / 〈n〉 days late (reason, 1 line)
+Experiments: 〈started / adopted / stopped〉
+Decided by the team this week: 〈rotations, team changes, merges (n), research〉
+Owner load: 〈n〉 actions (last week 〈n〉)
 Team changes: 〈〉
 Cost: $〈〉 this week / budget $〈〉
 Decisions needed (up to 3, with recommendation):
 1. 〈〉 Recommended: 〈〉
-Merge order: #〈〉 → #〈〉
+Owner-merge PRs, in order: #〈〉 → #〈〉
 ```
 
 ## 6. Permissions
