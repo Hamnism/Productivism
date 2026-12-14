@@ -1,0 +1,11 @@
+{
+  "name": "productivism",
+  "owner": { "name": "Hamnism" },
+  "plugins": [
+    {
+      "name": "productivism",
+      "source": "./",
+      "description": "Launch products with a team of AI agent sessions: PM/PMO roles, numeric gates, decision cadence, Git/PR flow, and session rotation to keep token cost down."
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+# File layout
+
+## 1. Role IDs
+
+Use the same ID in branch names, report file names, and labels. Lowercase.
+
+| Role | ID |
+|---|---|
+| PM | `pm` |
+| PMO | `pmo` |
+| Tech / market research | `research` |
+| Spec | `spec` |
+| Design | `design` |
+| Builder | `make` |
+| Checker | `check` |
+| Growth | `grow` |
+| Assets | `asset` |
+
+## 2. Repository layout
+
+```
+CLAUDE.md                         Principles every session reads first
+docs/
+  PLAN.md                         Launch plan
+  STATE.md                        Current state
+  reports/<role>.md               Reports per role (e.g. reports/make.md)
+  history/YYYY-MM-DD.md           History (one file per day)
+  research/YYYY-MM-DD-<topic>.md  Research answers (one question per file)
+  research/radar.md               Tech decisions (adopt / trial / watch / hold)
+  decisions/D-YYYYMMDD-<topic>.md Decisions (one per file)
+  strategy/voice.md               Voice rules
+  strategy/channels.md            Channel-owner table
+spec/                             Contracts between components (Spec)
+design/                           Mockups, canonical wording, motion (Design)
+src/ or apps/                     Product code (Builders; follow your stack's conventions)
+tests/ or e2e/                    Checker's tests and probes
+scripts/metrics/                  Metrics scripts
+.claude/settings.json             Tool permissions
+.claude/agents/<role>.md          Definitions for roles run as subagents
+```
+
+Product-code folders follow the conventions of your language and framework. The shape of `docs/` follows this skill.
+
+## 3. Rules per file
+
+| File | Writer | Size | How | Read at startup | Changed via |
+|---|---|---|---|---|---|
+| `CLAUDE.md` | PM | ≤50 lines | Rewrite | Everyone | PR |
+| `docs/PLAN.md` | PM | ≤100 lines | Rewrite (keep the approval date) | PM, PMO | PR (owner approves) |
+| `docs/STATE.md` | PMO only | ≤200 lines, ≤60 per role section | Rewrite every time | Everyone (own section) | Direct to main |
+| `docs/reports/<role>.md` | That role only | ≤7 lines per entry | Append; PMO moves read entries to history and empties it | PMO | Direct to main |
+| `docs/history/` | PMO | No limit | Append only | No (only when needed) | Direct to main |
+| `docs/research/` | Research | One page | One question per file | No (PM passes the link) | Direct to main |
+| `docs/decisions/` | PM | One page | One decision per file; never delete old ones, mark them superseded | No (summary in STATE) | PR |
+| `docs/strategy/` | Growth | One page each | Rewrite | Growth | PR (owner confirms) |
+| `spec/`, `design/` | Spec, Design | — | — | Builder, Checker (relevant parts only) | PR |
+| Product code, tests | Builder, Checker | — | — | — | PR |
+
+- **Records (STATE, reports, history, research) go straight to main.** Records must never add merges for the owner.
+- **Rules and content (CLAUDE.md, PLAN, decisions, strategy, spec, design, code) go through PRs.**
+- One writer per file. Only the PMO writes STATE; everyone else writes their own report. Records never conflict.
+
+## 4. Naming
+
+- Paths use lowercase letters, digits, and hyphens (e.g. `2026-03-02-payment-providers.md`). No spaces or non-ASCII characters.
+- Dates are `YYYY-MM-DD`. Decision IDs are `D-YYYYMMDD-<topic>`.
+- `<topic>` is 2–4 English words joined by hyphens and says what is inside (no `notes.md` or `misc.md`).
+- When a file grows long, split it and link from the parent. One topic per file.
+
+## 5. Keeping startup reading small
+
+- Everyone reads `CLAUDE.md` + their section of `STATE.md` + their role definition at startup. 30k tokens total at most.
+- When STATE exceeds 200 lines, the PMO moves old sections to `history/`. Never mix history into "current state."
+- For long documents (spec, design), the prompt names the sections to read. Never have a Builder read the whole thing.
