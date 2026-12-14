@@ -97,7 +97,7 @@ worker ──append──▶ docs/reports/<role>.md
 
 The most expensive sessions in past launches were long-lived leads that kept every report in their context. So nothing lives for days:
 
-- **PMO**: a scheduled job starts a fresh session twice a day. It boots (skill core, STATE, new report entries, PR labels, the owner desk), runs the cycle in §5, writes its files, and ends. *(hypothesis)*
+- **PMO**: a scheduled job starts a fresh session twice a day. It boots (skill core, STATE, new report entries, PR labels, the owner desk, the latest plan usage), runs the cycle in §5, writes its files, and ends. *(hypothesis)*
 - **Growth**: a scheduled job starts a fresh session daily from M0. It reads its brief and the experiment files that are running or due, acts, judges what is due, and ends.
 - **PM**: a fresh session for the weekly review, at each gate, and when the PMO sees a new owner reply on the desk. If the owner wants to talk, a PM conversation session starts; it rotates at half its context window or at the end of the day, and writes every decision to files before ending.
 - **Continuity lives in files only**: PLAN, STATE, rejected, decisions, the digest, the experiment log, the issues. If it is not in a file, the next run does not know it, so write it down before ending.

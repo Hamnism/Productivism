@@ -22,6 +22,7 @@ The PMO measures these at each checkpoint and writes them to STATE. Targets are 
 | Sessions that handled more than one card | 0 | Fix how the PMO starts cards |
 | Cards stopped at half the context window | Few | Write smaller cards |
 | Daily cost per role | The cap in PLAN | Cut scope or context |
+| Plan usage, 7-day (subscription) | Below the share in PLAN, and not ahead of the week's elapsed time | Slow down ([claude-code.md](claude-code.md) §Plans) |
 | Ready cards in the queue | At least a week's worth | PM tops up the backlog |
 | Checker first-pass rate | — | If it drops, do more paper review |
 | Share of paper reviews that found issues | — | Don't skip reviews while it is high |

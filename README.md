@@ -132,12 +132,27 @@ Records (`STATE`, the "no" list, reports, history, research, experiments) go str
 | Cost tracked | per merged PR, per new outside user, and days to the first 10 outside users |
 | Startup size | worker ≤15k, PMO ≤30k, PM ≤40k tokens |
 | Asking the owner | one pinned issue; numbered decisions; one-line answers |
+| Research | at every gate, the parts and tools the next stage needs, before its tasks are written |
+| Plan usage | recorded every run; the team slows itself down when the pace would hit the limit; the owner is asked before 80% |
 | Who loads the skill | Day 0, PM, PMO only |
 | PR size | ~400 changed lines |
 | Report/doc commits | about 20% of all commits or less |
 | Research and experiments | The team starts and stops them without asking, within the budget in `PLAN.md` |
 | Growth experiments | at most 3 at once, each with a judge date |
 | Owner load | counted weekly; must not rise two weeks in a row |
+
+## Which plan do you need?
+
+Estimated from two past launches at current API prices; not yet measured with this skill. A launch costs roughly $10 a day (API-equivalent) while testing reach, $12–45 a day while building, and about $8 a day while growing.
+
+| Plan | Fit |
+|---|---|
+| API | Pay for what you use; set the total in the plan |
+| Ultra | Comfortable; several projects can share it |
+| Max | Fits; watch the top model's own weekly limit |
+| Pro | Use the light profile: cheaper models, one session at a time |
+
+Headless runs report the plan's usage, so the team records it on every run, slows down on its own when it is running ahead, and asks the owner before 80% of the weekly limit.
 
 ## Scope
 
@@ -210,7 +225,7 @@ The core is kept short; references are read only when needed.
 
 ## Evaluation
 
-`evals/` holds behavior cases run with `claude plugin eval` (each case runs with and without the plugin; traces show whether the skill was actually invoked). v0.4.0, 2 runs per case:
+`evals/` holds behavior cases run with `claude plugin eval` (each case runs with and without the plugin; traces show whether the skill was actually invoked). v0.4.0, 2 runs per case (v0.4.1: the new-product case 4/4 with the plugin, 0/4 without):
 
 | Case | With plugin | Skill invoked | Without |
 |---|---|---|---|

@@ -30,9 +30,9 @@ Claude Code configuration example: [claude-code.md](claude-code.md).
 | Level | Who | Examples | To the owner |
 |---|---|---|---|
 | **Decide yourself** | Each role | How to build within your area, which tests to add, branch operations | Nothing |
-| **Decide, then report** | PM, PMO, Growth | Team changes within the plan; build order; splitting cards; research and experiments within budget; merging routine PRs; stopping a failed experiment; adding a free, license-compatible dependency | In the weekly comment |
-| **Ask first** | PM asks | Gates; spending over budget; scope changes; irreversible actions; new external accounts or paid services; a new kind of external post; dependencies with cost or restrictive license terms | In the format below |
-| **Owner only** | Owner | Merging owner-merge PRs; money, pricing, ads; entering secrets; visual sign-off; expanding scope | The owner does it |
+| **Decide, then report** | PM, PMO, Growth | Team changes within the plan; build order; splitting cards; slowing down or switching to cheaper models to stay under the plan's usage limit; research and experiments within budget; merging routine PRs; stopping a failed experiment; adding a free, license-compatible dependency | In the weekly comment |
+| **Ask first** | PM asks | Gates; spending over budget; usage heading past 80% of the plan's weekly limit; scope changes; irreversible actions; new external accounts or paid services; a new kind of external post; dependencies with cost or restrictive license terms | In the format below |
+| **Owner only** | Owner | Merging owner-merge PRs; money, pricing, ads; extra usage or a plan upgrade; entering secrets; visual sign-off; expanding scope | The owner does it |
 
 When unsure, ask whether it can be undone. **Reversible: decide, then report. Irreversible: ask first.** Most things are reversible.
 

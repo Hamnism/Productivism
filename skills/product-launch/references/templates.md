@@ -41,7 +41,7 @@ Below k: change 〈audience or channel〉 and run once more, or stop
 If M〈〉 slips by a week, decide continue / shrink / stop. 〈Numbers that mean stop〉
 
 ## Budget
-Total up to $〈〉. Cost baseline: 〈previous setup's cost per merged PR or per day, or "none (new project)"〉. Daily cap per role: PM 〈〉, PMO 〈〉, Builder 〈〉, Growth 〈〉. Research: up to 〈〉 per task, at most 〈〉 at once. Growth experiments: up to $〈〉 each, at most 3 at once. Owner's time for posting from their own accounts: 〈n〉 minutes a week. Within these limits the team starts and stops work without asking.
+Plan: 〈API / Pro / Max / Ultra〉. This project may use up to 〈n〉% of the plan's weekly limit (subscription) or $〈〉 in total (API). Profile: 〈standard / light〉 ([claude-code.md](claude-code.md) §Plans). Cost baseline: 〈previous setup's cost per merged PR or per day, or "none (new project)"〉. Daily cap per role: PM 〈〉, PMO 〈〉, Builder 〈〉, Growth 〈〉. Research: up to 〈〉 per task, at most 〈〉 at once. Growth experiments: up to $〈〉 each, at most 3 at once. Owner's time for posting from their own accounts: 〈n〉 minutes a week. Within these limits the team starts and stops work without asking.
 
 ## Not building
 〈Outside prototype scope. Only the owner expands scope.〉
@@ -90,6 +90,8 @@ Last PMO run: 〈commit SHA〉
 | ID | Hypothesis (channel, metric, target) | Judge date | Status |
 ## Owner load (this week)
 Desk comments 〈n〉 · merges 〈n〉 · prompts clicked 〈n〉
+## Plan usage
+7-day: 〈n〉% (resets 〈date〉) · 5-hour: 〈n〉% · pace: 〈on track / ahead → slowed down〉
 ```
 
 Waiting-on-owner items live on the owner desk issue, and the "no" list lives in `docs/rejected.md`, so the PMO's rewrite of STATE cannot lose them.

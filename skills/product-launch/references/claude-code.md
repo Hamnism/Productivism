@@ -85,6 +85,44 @@ Trim or extend to match your tools. Categories: [asking.md](asking.md) §1. Neve
 
 Turn on "require review from code owners" for main. PRs touching these paths wait for the owner; everything else can be merged by the PMO. This is only enforced when the agents push with their own GitHub identity, not the owner's ([git.md](git.md) §1).
 
+## Plans: matching the team to the owner's subscription
+
+On a subscription (Pro, Max, Ultra), the limit is not dollars but a share of the plan: a rolling 5-hour window and a weekly window. The team must fit inside it, or work stops mid-week.
+
+### Pick a profile on Day 0 *(hypothesis: estimates from past launches at current API prices, not measured)*
+
+A launch run this way is estimated at about $10 a day (API-equivalent) in M0, $12–45 a day in M1 (the heaviest), and about $8 a day in M2.
+
+| Plan | Profile | Top roles (PM, Spec, Checker) | Standard roles | Sessions at once | PMO runs |
+|---|---|---|---|---|---|
+| API (pay as you go) | Standard | Most capable model | One tier below | ≤3 | Twice a day |
+| Ultra | Standard | Most capable model | One tier below | ≤3; several projects can share the plan | Twice a day |
+| Max | Standard, watch the top model's own weekly limit | Most capable model where the plan includes it; otherwise one tier below | One tier below | ≤3 | Twice a day |
+| Pro | **Light** | One tier below the most capable | Two tiers below | **1**: start cards one after another | Once a day |
+
+- The light profile also batches more PRs per Checker run and pauses research between gates.
+- When the plan or the model line-up changes, the PM re-picks the profile at the next gate.
+
+### Reading the plan's usage
+
+Headless runs report the plan's usage. With `claude -p --output-format stream-json --verbose`, the stream includes a `rate_limit_event` whose `rate_limit_info` carries each window's `utilization` (0–1) and `resetsAt`. *(observed in one environment, a 7-day window; field names may change, so check once on Day 0)*
+
+- Wrap every scheduled run (PMO, Growth, PM, workers) so that the last `rate_limit_event` is appended to `docs/reports/usage.md` (time, window, utilization, reset). This is a script's job, not the model's.
+- Where the environment does not expose it, the PMO writes "usage: unknown" and the PM asks the owner once a week for the `/usage` figure on the owner desk.
+
+### Acting on it *(hypothesis)*
+
+Compare usage with how far the window has run (pace = utilization − share of the window elapsed).
+
+| Signal | Who | Does | Owner |
+|---|---|---|---|
+| 5-hour window ≥80% | PMO | Starts no new card until it resets | Nothing |
+| 7-day pace ahead by 15 points or more | PMO | Slows down: one card at a time, cheaper model for Builder cards, Growth and PMO once a day, research paused | Listed in the weekly comment |
+| 7-day ≥80% of the project's share | PM | Asks on the owner desk: a) slow down until the reset (recommended) b) buy extra usage or upgrade c) pause non-critical work. No answer: a) | One-line answer |
+| 7-day ≥95% | PMO | Starts nothing new; running cards finish; waits for the reset | Nothing |
+
+Extra usage and plan changes are money, so only the owner decides them.
+
 ## Measuring cost and context
 
 - Locally, a person can check `/context` (context size) and `/cost` (spend). An agent usually cannot read its own usage, so workers write "n/a" rather than guess.

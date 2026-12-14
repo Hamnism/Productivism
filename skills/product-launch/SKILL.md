@@ -47,7 +47,7 @@ In scope: until the first numeric goal is reached (M0–M3), including organic r
 | **Growth** (reach test, experiments) | Standard | Fresh scheduled session, daily, from M0 | Brief + due experiments |
 | **Metrics** | none | Scripts | — |
 
-- Top = the most capable model; Standard = one tier below. *(hypothesis: never compared side by side; check the current price ratio)*
+- Top = the most capable model; Standard = one tier below. *(hypothesis: never compared side by side; check the current price ratio)* Which models and how many sessions at once depend on the owner's plan: [references/claude-code.md](references/claude-code.md) §Plans.
 - **No resident sessions.** One card = one fresh session = one PR (or one answer). A session that reaches half its context window before finishing stops, reports, and the PMO splits the card. *(hypothesis: watch the Checker's first-pass rate for lost familiarity with the code)*
 - PM/PMO split and fresh scheduled runs. *(hypothesis: compare cost per merged PR with the previous setup)*
 - Only the PM and Design talk to the owner, and only on the owner desk issue ([references/asking.md](references/asking.md)).
@@ -62,6 +62,7 @@ In scope: until the first numeric goal is reached (M0–M3), including organic r
 | M2 Reach | N outside users (N in PLAN) | 1 Builder, Growth running experiments |
 | M3 Grow | Goal number | Growth leads; hand off to operations |
 
+- **At every gate, research before planning**: before writing the next stage's cards, the PM starts one research task on the parts and tools that stage needs, for the product and for the team's own work. *(hypothesis)*
 - M0 below k by its gate date: change the audience or channel and run it once more, or stop. Never go to M1 on hope. *(hypothesis)*
 - No next-stage work before the gate. The owner decides continue / shrink / stop and the next team; the PM recommends. A gate a week late goes to the owner, never extended silently.
 - Growth runs as experiments with judge dates. The format is *(from failure)*; "at most 3 at once" is a *(hypothesis)*: [references/growth.md](references/growth.md).
@@ -84,7 +85,7 @@ Details: [references/pipeline.md](references/pipeline.md).
 | Per batch | Checker | Pass/fail on ~3 PRs | Nothing |
 | Weekly | PM (fresh run) | Judge progress, top up the backlog, reshape team, start research | One comment on the owner desk + ≤3 decisions |
 | Owner replies | PM (started by the next PMO run) | Record the answers, act on them | Nothing more |
-| Gate | Owner | Continue / shrink / stop, next team | Decision |
+| Gate | PM, then owner | Research the next stage's parts and tools; recommend; owner decides continue / shrink / stop and the next team | Decision |
 
 ## 6. The owner is asked only for
 
@@ -97,6 +98,7 @@ Everything else is decided and reported. Before asking, check `docs/rejected.md`
 - The PMO records each run's cost where the environment shows it, and the week's **cost per merged PR** and **cost per new outside user**, compared with the previous week and the baseline in PLAN. *(hypothesis)*
 - Track **days to the first 10 outside users** from Day 0 (or Day 0').
 - Daily caps per role live in PLAN. Over the cap: cut scope or context.
+- **On a subscription plan, watch the plan's usage.** Every scheduled run records the plan's usage percentage; when the pace would hit the limit before it resets, the PMO slows the team down on its own, and the PM asks the owner before 80%. [references/claude-code.md](references/claude-code.md) §Plans. *(hypothesis)*
 - Keep record commits under about 20% of all commits. *(hypothesis)*
 - Measures and targets: [references/metrics.md](references/metrics.md).
 

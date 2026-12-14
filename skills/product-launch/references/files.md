@@ -26,6 +26,7 @@ docs/
   rejected.md                     "No" list: one line per item, append only
   reports/<role>.md               Reports per role (e.g. reports/make.md)
   reports/pmo-digest.md           PMO's summary for the PM (overwritten each run)
+  reports/usage.md                Plan usage per scheduled run (written by a script)
   history/YYYY-MM-DD.md           History (one file per day)
   research/YYYY-MM-DD-<topic>.md  Research answers (one question per file)
   research/radar.md               Tech decisions (adopt / trial / watch / hold)
